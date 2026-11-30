@@ -99,10 +99,14 @@ const pri=[/natural/i,/premium/i,/erweitert|enhanced/i,/online/i,/google/i,/anna
 for(const re of pri){const v=vs.find(x=>re.test(x.name));if(v)return v;}return vs.find(x=>x.localService===false)||vs[0]||null;}
 if(window.speechSynthesis){VOICE=pickVoice();speechSynthesis.onvoiceschanged=()=>{VOICE=pickVoice();};}
 function clean(t){return t.replace(/\((vgl\.\s*)?[1-3]?\s?[A-ZÄÖÜ][a-zäöü]{1,4}\s\d+[^)]*\)/g,'').replace(/[»«„“"]/g,'').replace(/\s+/g,' ').trim();}
-let speakingBtn=null;
-function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));
-if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.lastChild.textContent='Vorlesen';speakingBtn=null;}}
-document.querySelectorAll('.speak').forEach(b=>b.onclick=()=>{if(!window.speechSynthesis){alert('Dein Gerät kann leider nicht vorlesen.');return;}
+let speakingBtn=null;const PLAYER=new Audio();
+function stopSpeak(){try{PLAYER.pause();}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));
+if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.lastChild.textContent=speakingBtn.dataset.lbl||'Vorlesen';speakingBtn=null;}}
+document.querySelectorAll('.slide[data-aud] .speak').forEach(b=>{b.dataset.lbl='Anhören';b.lastChild.textContent='Anhören';});
+document.querySelectorAll('.speak').forEach(b=>b.onclick=()=>{const sl=b.closest('.slide');
+if(sl.dataset.aud&&window.AUD&&AUD[sl.dataset.aud]){if(speakingBtn===b){stopSpeak();return;}stopSpeak();speakingBtn=b;b.classList.add('on');b.lastChild.textContent='Stopp';
+sl.querySelector('.read').classList.add('reading');PLAYER.src=AUD[sl.dataset.aud];PLAYER.onended=stopSpeak;PLAYER.play().catch(stopSpeak);return;}
+if(!window.speechSynthesis){alert('Dein Gerät kann leider nicht vorlesen.');return;}
 if(speakingBtn===b){stopSpeak();return;}stopSpeak();speakingBtn=b;b.classList.add('on');b.lastChild.textContent='Stopp';
 const parts=[...b.closest('.slide').querySelectorAll('.read p, .read li')];const blocks=parts.length?parts:[b.closest('.slide').querySelector('.read')];
 let i=0;const next=()=>{if(speakingBtn!==b)return;document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));
@@ -208,7 +212,21 @@ def end(page, task):
             f'<div class="diary">{BOOK}<div><b>Jetzt dein Tagebuch:</b><br>{task} (Seite {page})</div></div>'
             f'<p style="margin-top:16px"><a class="back" href="../">Alle Adventsseiten ansehen</a></p></section>')
 
+AUDIO = os.path.join(HERE, "audio", "advent34")
+def with_audio(slug, slides):
+    out, aud, k = [], {}, 0
+    for sl in slides:
+        if '<div class="read">' in sl:
+            k += 1
+            f = os.path.join(AUDIO, f"{slug}-{k}.mp3")
+            if os.path.exists(f):
+                aud[k] = "data:audio/mpeg;base64," + b64(f)
+                sl = sl.replace('<section class="slide"', f'<section class="slide" data-aud="{k}"', 1)
+        out.append(sl)
+    return out, aud
+
 def page(slug, date, title, sub, slides):
+    slides, aud = with_audio(slug, slides)
     first = (f'<section class="slide"><div class="kick">{date}</div><h1>{title}</h1><p>{sub}</p>{IL[slug]}'
              '<p class="legend">Tippe unten auf <b>Weiter</b>. Mit <b>Vorlesen</b> liest dir das Gerät den Text vor.</p></section>')
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -216,7 +234,7 @@ def page(slug, date, title, sub, slides):
 <header><div class="top"><div><b>{title}</b><small>Mein Adventstagebuch · {date}</small></div><div class="dots"></div></div></header>
 <main>{first}{"".join(slides)}</main>
 <nav><div><button id="prev">‹ Zurück</button><button id="next" class="main">Weiter ›</button></div></nav>
-<script>{JS}</script></body></html>'''
+<script>window.AUD={json.dumps({str(k): v for k, v in aud.items()})};</script><script>{JS}</script></body></html>'''
 
 # ------------------------------------------------------------ Inhalte
 IL_SM_BRANCH = (f'<path d="M70 190 Q62 160 72 140 H128 Q138 160 130 190 Z" fill="{BLUE}" opacity=".85"/>'
