@@ -11,8 +11,7 @@ from qr import qr_svg
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "qr_out", "advent6"))
 os.makedirs(OUT, exist_ok=True)
-GF = "/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/"
-IF = "/usr/share/fonts/opentype/inter/"
+GF = IF = os.path.join(HERE, "fonts") + "/"   # Crimson Text + Inter (TTF), SIL OFL
 FARBE = {"violett": ("#5b3f7d", "Violett"), "rosa": ("#c0587e", "Rosa"), "weiss": ("#ffffff", "Weiß"), "gold": ("#b08a2e", "Violett · Weiß")}
 TYP = {"detektiv": "Bibel-Detektiv", "meinung": "Deine Meinung", "challenge": "Challenge"}
 
@@ -31,10 +30,8 @@ CSS = f"""
 @font-face{{font-family:Crimson;font-style:italic;src:url(file://{GF}CrimsonText-Italic.ttf)}}
 @font-face{{font-family:Crimson;font-weight:600;src:url(file://{GF}CrimsonText-SemiBold.ttf)}}
 @font-face{{font-family:Crimson;font-weight:600;font-style:italic;src:url(file://{GF}CrimsonText-SemiBoldItalic.ttf)}}
-@font-face{{font-family:Inter;src:url(file://{IF}Inter-Regular.otf)}}
-@font-face{{font-family:Inter;font-weight:500;src:url(file://{IF}Inter-Medium.otf)}}
-@font-face{{font-family:Inter;font-weight:600;src:url(file://{IF}Inter-SemiBold.otf)}}
-@font-face{{font-family:Inter;font-weight:300;src:url(file://{IF}Inter-Light.otf)}}
+@font-face{{font-family:Inter;src:url(file://{IF}Inter-Regular.ttf)}}
+@font-face{{font-family:Inter;font-weight:600;src:url(file://{IF}Inter-SemiBold.ttf)}}
 @page{{size:148mm 210mm;margin:0}}
 *{{box-sizing:border-box}}html,body{{margin:0}}
 body{{font-family:Crimson,serif;color:#262320;-webkit-print-color-adjust:exact;print-color-adjust:exact}}

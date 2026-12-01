@@ -20,10 +20,10 @@ def font(path, fam, weight=400, style="normal"):
     return (f'@font-face{{font-family:{fam};font-weight:{weight};font-style:{style};'
             f'src:url(data:font/woff;base64,{base64.b64encode(b.getvalue()).decode()}) format("woff")}}')
 
-GF = "/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/"; IF = "/usr/share/fonts/opentype/inter/"
+GF = IF = os.path.join(HERE, "fonts") + "/"
 FONTS = (font(GF + "CrimsonText-Regular.ttf", "Crimson") + font(GF + "CrimsonText-Italic.ttf", "Crimson", 400, "italic")
-         + font(GF + "CrimsonText-SemiBold.ttf", "Crimson", 600) + font(IF + "Inter-Regular.otf", "Inter")
-         + font(IF + "Inter-SemiBold.otf", "Inter", 600))
+         + font(GF + "CrimsonText-SemiBold.ttf", "Crimson", 600) + font(IF + "Inter-Regular.ttf", "Inter")
+         + font(IF + "Inter-SemiBold.ttf", "Inter", 600))
 
 CSS = """
 :root{--ink:#262320;--muted:#6b645c;--paper:#f7f4ee;--card:#fff;--line:#d9d2c6;--acc:#5b3f7d;--ok:#2f6b3a;--okbg:#e6f1e4;--bad:#a2412f;--badbg:#f7e3dd}
