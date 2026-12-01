@@ -8,6 +8,28 @@ from copy import deepcopy
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from advent6_texte import TAGE, WOCHEN, BASE
 from qr import qr_svg
+import re as _re
+import illus as I
+from build_advent6 import scene, kranz, johannes_scene, ico as sk
+
+def rolle(uid):
+    from illus import INK, LIGHTWOOD, WOOD
+    return I.svg(f'<path d="M52 40 H156 V150 H52 Z" fill="#fbf3df"/><path d="M70 70 H140 M70 90 H140 M70 110 H124" stroke-width="2.4"/>'
+                 f'<rect x="36" y="30" width="22" height="130" rx="11" fill="{WOOD}"/><rect x="150" y="30" width="22" height="130" rx="11" fill="{WOOD}"/>',
+                 vb="0 0 200 200", uid=uid, extra='aria-hidden="true"')
+
+def tall(svg):
+    return svg.replace('<svg ', '<svg style="height:100%;width:auto" ', 1)
+
+def BILD(t):
+    m = {1: lambda: kranz(1, "d1"), 2: lambda: rolle("d2"), 3: lambda: sk("kerze", "d3"), 4: lambda: scene("barbara"),
+         5: lambda: sk("herz", "d5"), 6: lambda: scene("nikolaus"), 7: lambda: sk("fluss", "d7"), 8: lambda: sk("muschel", "d8"),
+         9: lambda: I.obj("ambo", "d9"), 10: lambda: johannes_scene("d10"), 11: lambda: sk("korn", "d11"), 12: lambda: sk("kerze", "d12"),
+         13: lambda: scene("lucia"), 14: lambda: scene("verkuendigung"), 15: lambda: sk("lilie", "d15"), 16: lambda: scene("maria"),
+         17: lambda: sk("buch", "d17"), 18: lambda: sk("engel", "d18"), 19: lambda: sk("stern", "d19"), 20: lambda: kranz(4, "d20"),
+         21: lambda: sk("krippe", "d21"), 22: lambda: sk("schaf", "d22"), 23: lambda: sk("geschenk", "d23"), 24: lambda: scene("heiligabend")}
+    svg = m[t]()
+    return _re.sub(r'<svg ', '<svg preserveAspectRatio="xMidYMid meet" ', svg, count=1)
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "qr_out", "advent6"))
 os.makedirs(OUT, exist_ok=True)
@@ -40,6 +62,8 @@ body{{font-family:Inter,sans-serif;color:#24211e;-webkit-print-color-adjust:exac
 .hero{{display:flex;justify-content:space-between;align-items:flex-start;margin-top:5mm}}
 .num{{font-family:Crimson;font-size:66pt;line-height:.8;color:var(--acc)}}
 .wi{{width:24mm;height:24mm;color:var(--acc);opacity:.85}}
+.pic{{width:70mm;height:44mm;display:flex;justify-content:flex-end}}.pic svg{{width:100%;height:100%}}
+.hero{{align-items:center!important;margin-top:3mm!important}}
 .date{{font-size:8pt;color:#6b645c;margin-top:3mm}}
 h1{{font-size:21pt;line-height:1.08;margin:1mm 0 0;font-weight:600;letter-spacing:-.01em}}
 .fest{{display:inline-block;margin-top:2.4mm;font-size:7.6pt;font-weight:600;color:var(--acc)}}
@@ -63,7 +87,7 @@ h1{{font-size:21pt;line-height:1.08;margin:1mm 0 0;font-weight:600;letter-spacin
 .ttl{{font-family:Crimson;font-size:50pt;line-height:.9;margin:4mm 0 0}}
 .ttl em{{color:#5b3f7d}}
 .weeks{{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;text-align:center;font-size:7.4pt;color:#6b645c}}
-.weeks svg{{width:13mm;height:13mm;color:#5b3f7d;display:block;margin:0 auto 1.5mm}}.weeks b{{display:block;color:#24211e;font-weight:600;font-size:8pt}}
+.wpic{{display:block;width:17mm;height:17mm;margin:0 auto 1.5mm}}.wpic svg{{width:100%;height:100%}}.weeks b{{display:block;color:#24211e;font-weight:600;font-size:8pt}}
 .namef{{display:flex;gap:6mm;font-size:7.6pt;color:#6b645c}}
 .namef div{{flex:1;border-bottom:.3mm solid #24211e;height:10mm;display:flex;align-items:flex-end;padding-bottom:1mm}}
 /* Seite 2 */
@@ -79,9 +103,9 @@ h2{{font-size:20pt;margin:5mm 0 2mm;font-weight:600}}
 .trk h3{{font-size:11pt;margin:0 0 1mm;font-weight:600}}
 .lg{{font-size:8pt;color:#6b645c;margin:0 0 3mm}}
 .grid{{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}}
-.cell{{height:11mm;border:.35mm solid #24211e;border-radius:2mm;font-size:7pt;color:#6b645c;padding:1mm 1.4mm}}
+.cell{{height:9.5mm;border:.35mm solid #24211e;border-radius:2mm;font-size:7pt;color:#6b645c;padding:1mm 1.4mm}}
 .stamps{{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:3mm}}
-.stamp{{height:13mm;border:.35mm dashed #24211e;border-radius:2mm;font-size:6.8pt;color:#6b645c;padding:1.2mm 1.8mm}}
+.stamp{{height:11mm;border:.35mm dashed #24211e;border-radius:2mm;font-size:6.8pt;color:#6b645c;padding:1.2mm 1.8mm}}
 .stamp b{{display:block;color:#24211e;font-weight:600}}
 /* Weihnachten / Rückseite */
 .big{{font-family:Crimson;font-size:44pt;line-height:.95;margin:8mm 0 4mm}}
@@ -127,10 +151,11 @@ def orn(w=70, col="#5b3f7d"):
             f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>{leaves(False)}{back}{leaves(True)}{front}</svg>')
 
 def cover():
-    wk = "".join(f'<div>{wicon(WOCHEN[k][3], "")}<b>{WOCHEN[k][1]}</b>{WOCHEN[k][2]}</div>' for k in WOCHEN)
+    wi = {1: rolle("cw1"), 2: sk("muschel", "cw2"), 3: sk("engel", "cw3"), 4: sk("stern", "cw4")}
+    wk = "".join(f'<div><span class="wpic">{wi[k]}</span><b>{WOCHEN[k][1]}</b>{WOCHEN[k][2]}</div>' for k in WOCHEN)
     return (f'<section class="pg cover"><div><div class="kick">Religion · Klasse 6 · Advent 2026</div>'
             f'<div class="ttl">Mein<br><em>Advents&shy;tagebuch</em></div></div>'
-            f'<div style="text-align:center">{orn(74)}</div>'
+            f'<div style="height:78mm;display:flex;justify-content:center">{scene("heiligabend").replace("<svg ","<svg style=\"height:100%;width:auto\" ",1)}</div>'
             f'<div><div class="weeks">{wk}</div>'
             f'<div class="namef" style="margin-top:9mm"><div>Name</div><div style="flex:.4">Klasse</div></div></div></section>')
 
@@ -146,6 +171,7 @@ def page2():
             f'<div><span>{ico("challenge",17)}</span><div><b>Challenge</b>Mach etwas Gutes – nicht nur schreiben, sondern tun!</div></div></div>'
             f'<div class="tip"><b>Bibelstelle finden:</b> „Lk 1,38“ = Lukas, Kapitel 1, Vers 38. '
             f'Auf dem iPad: <b>bibleserver.com</b> (Übersetzung „EU“).</div>'
+            f'<div style="height:20mm;margin:3mm 0 0;display:flex;justify-content:center">{tall(kranz(2,"p2"))}</div>'
             f'<div class="trk"><h3>Mein Challenge-Tracker</h3><p class="lg">Aufgabe geschafft? Kreuz an! Donnerstags gibt es im Unterricht eine Unterschrift.</p>'
             f'<div class="grid">{cells}</div><div class="stamps">{st}</div></div></section>')
 
@@ -157,7 +183,7 @@ def day(d):
     if d["farbe"] == "gold":
         sw = '<span class="sw"><i style="background:#5b3f7d"></i>Violett, abends <i style="background:#fff"></i>Weiß</span>'
     out = (f'<section class="pg" style="--acc:{acc}"><div class="top"><span class="pill">{wk[0]} · {wk[1]}</span>{sw}</div>'
-           f'<div class="hero"><div class="num">{d["t"]}</div>{wicon(wk[3])}</div>'
+           f'<div class="hero"><div class="num">{d["t"]}</div><div class="pic">{BILD(d["t"])}</div></div>'
            f'<div class="date">{d["wt"]}, {d["t"]}. Dezember</div><h1>{d["titel"]}</h1>')
     if d.get("fest"):
         out += f'<div class="fest">{d["fest"]}</div>'
@@ -179,14 +205,15 @@ def day(d):
 def xmas():
     return (f'<section class="pg" style="--acc:#b08a2e"><div class="top"><span class="pill">25. Dezember</span>'
             f'<span class="sw"><i style="background:#fff"></i>Weiß</span></div>'
-            f'<div class="big">Frohe<br><em style="color:#b08a2e">Weihnachten!</em></div>'
+            f'<div style="display:flex;align-items:center;justify-content:space-between"><div class="big">Frohe<br><em style="color:#b08a2e">Weihnachten!</em></div>'
+            f'<div style="width:40mm;height:30mm;overflow:hidden">{sk("stern","xs")}</div></div>'
             f'<p class="imp" style="margin-top:0">Viele orthodoxe Christen feiern Weihnachten erst am <b>7. Januar</b>.</p>'
             f'<div class="badge">{ico("meinung", 11)} Mein Rückblick</div>'
             f'<div class="fld">Mein Lieblingstag war Tag</div><div class="fld">Diese Challenge mache ich weiter:</div><div class="fld"></div>'
             f'<div class="dots"></div><div class="foot"><span></span><span>27</span></div></section>')
 
 def back():
-    return (f'<section class="pg back">{orn(44)}<div class="big" style="font-size:30pt;margin:5mm 0 0">Advent 2026</div>'
+    return (f'<section class="pg back"><div style="width:60mm;height:46mm">{kranz(4,"bk")}</div><div class="big" style="font-size:30pt;margin:5mm 0 0">Advent 2026</div>'
             f'<div class="imp2">Impressum: © Hermann Roman Stumpf, Lic. phil., Mag. theol.</div></section>')
 
 def build_html():
