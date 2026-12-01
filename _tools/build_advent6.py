@@ -103,105 +103,77 @@ def end(page, task):
 
 MLK = ["Matthäus", "Lukas", "beide"]
 P = {}
-P["johannes"] = ("10. Dezember · Woche 2", "Johannes der Täufer", "Der Wegbereiter in der Wüste",
- ("Stimme eines Rufers in der Wüste: Bereitet den Weg des Herrn!", "Mt 3,3"), 12, "Bist du es? – Schreib deine Meinung zum Zweifeln.", [
+P["johannes"] = ("10. Dezember · Woche 2", "Johannes der Täufer", "Er macht den Weg frei für Jesus",
+ ("Bereitet den Weg des Herrn!", "Mt 3,3"), 12, "Darf man an Gott zweifeln? Schreib deine Meinung.", [
  slide("Lesen", "Wer ist Johannes?",
-  '<div class="read"><p>Johannes ist der Sohn des Priesters <b>Zacharias</b> und seiner Frau <b>Elisabet</b>. Nach Lukas ist er mit Jesus '
-  'verwandt und etwa ein halbes Jahr älter.</p>'
-  '<p>Als Erwachsener lebt er in der Wüste. Er trägt ein Gewand aus Kamelhaaren und isst Heuschrecken und wilden Honig. '
-  'Viele Menschen kommen zu ihm an den <b>Jordan</b>. Er ruft sie zur Umkehr und tauft sie im Fluss. Auch Jesus lässt sich '
-  'von ihm taufen.</p>'
-  '<p>Johannes hat keine Angst vor Mächtigen. Weil er König <b>Herodes Antipas</b> öffentlich kritisiert, kommt er ins Gefängnis.</p></div>'
-  + q("Wo tauft Johannes?", ["im Jordan", "im See Gennesaret", "im Tempel von Jerusalem"], 0)
-  + q("Wie heißen seine Eltern?", ["Josef und Maria", "Zacharias und Elisabet", "Abraham und Sara"], 1)
-  + q("Warum kommt Johannes ins Gefängnis?", ["Er hat im Tempel gestohlen.", "Er hat König Herodes kritisiert.", "Er wollte selbst König werden."], 1,
-      "Richtig. Johannes sagt die Wahrheit, auch wenn es gefährlich wird.")),
+  '<div class="read"><p>Johannes ist ein Verwandter von Jesus. Seine Eltern heißen <b>Zacharias</b> und <b>Elisabet</b>.</p>'
+  '<p>Er lebt in der Wüste, trägt ein Gewand aus Kamelhaaren und isst Heuschrecken und wilden Honig.</p>'
+  '<p>Am Fluss <b>Jordan</b> tauft er viele Menschen – auch Jesus. Weil er den König kritisiert, kommt er ins Gefängnis.</p></div>'
+  + q("Wo tauft Johannes?", ["im Jordan", "im Meer", "im Tempel"], 0)
+  + q("Was isst Johannes in der Wüste?", ["Brot und Fisch", "Heuschrecken und wilden Honig", "nur Wasser"], 1)
+  + q("Warum kommt er ins Gefängnis?", ["Er hat gestohlen.", "Er hat den König kritisiert.", "Er wollte König werden."], 1,
+      "Richtig. Johannes sagt die Wahrheit – auch wenn es gefährlich ist.")),
  slide("Aufgabe 1", "Der Weg des Johannes",
-  order(["Ein Engel kündigt Zacharias die Geburt eines Sohnes an.", "Johannes wird geboren und bekommt seinen Namen.",
-         "Er predigt in der Wüste und tauft im Jordan.", "Er tauft Jesus.", "Aus dem Gefängnis lässt er Jesus fragen: „Bist du es?“"],
-        "Bring die Stationen in die richtige Reihenfolge: Tippe eine Karte an, sie rutscht ins nächste freie Feld.")),
+  order(["Johannes wird geboren.", "Er lebt in der Wüste.", "Er tauft Menschen im Jordan.", "Er tauft Jesus.", "Er kommt ins Gefängnis."],
+        "Tippe die Karten in der richtigen Reihenfolge an.")),
  slide("Aufgabe 2", "„Was sollen wir tun?“",
-  '<div class="bible">Wer zwei Gewänder hat, der gebe eines davon dem, der keines hat …<small>Lk 3,11</small></div>'
-  + multi("Lies Lukas 3,10–14. Was antwortet Johannes? Wähle alle passenden Antworten.",
-          ["Wer zwei Gewänder hat, soll eines abgeben.", "Zöllner sollen nicht mehr verlangen, als festgesetzt ist.",
-           "Soldaten sollen niemanden misshandeln oder erpressen."],
-          ["Alle sollen in die Wüste ziehen.", "Jeder soll ein Tier im Tempel opfern.", "Alle sollen nur noch Heuschrecken essen."],
-          "Genau. Johannes verlangt nichts Außergewöhnliches – sondern Gerechtigkeit im ganz normalen Alltag.")),
- slide("Aufgabe 3", "Umkehr und Licht",
-  q("„Kehrt um!“ – Das griechische Wort <i>metánoia</i> bedeutet …", ["umdenken und die Richtung ändern", "sich umdrehen und weglaufen", "sich für immer schämen"], 0)
-  + q("Johannes sagt über Jesus: „Er muss wachsen, ich aber geringer werden“ (Joh 3,30). Sein Fest ist am 24. Juni. Was passt dazu?",
-      ["Ab Ende Juni werden die Tage kürzer, ab Weihnachten wieder länger.", "Im Juni ist es am wärmsten.", "Die Bibel nennt Johannes’ Geburtstag."], 0,
-      "Richtig. Das Kirchenjahr erzählt mit dem Licht: Johannes nimmt ab, Christus nimmt zu.")),
- slide("Aufgabe 4", "Johannes in der Kirche",
-  q("Wo wird in der Messe das Evangelium vorgelesen?", ["am Altar", "am Ambo", "am Taufbecken"], 1,
-    "Richtig. Der Ambo ist der Ort für das Wort Gottes.")
-  + '<div class="box">In orthodoxen Kirchen steht vorne eine Bilderwand, die <b>Ikonostase</b>. Darauf ist oft Christus in der Mitte zu sehen – '
-    'an seiner Seite bitten zwei Heilige für die Menschen.</div>'
-  + q("Wer steht auf diesen Ikonen auf der einen Seite neben Christus – und Johannes der Täufer auf der anderen?", ["Maria", "Petrus", "Mose"], 0,
-      "Richtig. Dieses Bild heißt <i>Deesis</i>, „Fürbitte“.")),
- end(12, "Bist du es? – Ist Zweifeln schwacher oder ehrlicher Glaube?"),
+  multi("Die Leute fragen Johannes, was sie tun sollen. Was sagt er? Wähle alle richtigen Antworten.",
+        ["Teilt eure Kleidung mit Armen.", "Teilt euer Essen.", "Betrügt niemanden."],
+        ["Zieht alle in die Wüste.", "Esst nur noch Heuschrecken."],
+        "Genau! Johannes sagt: Fangt im Alltag an – mit Teilen und Ehrlichkeit.")),
+ slide("Aufgabe 3", "Umkehren und Kirche",
+  q("Johannes ruft: „Kehrt um!“ Was heißt das?", ["etwas in meinem Leben ändern", "nach Hause gehen", "sich umdrehen"], 0)
+  + q("Wo wird in der Kirche aus der Bibel vorgelesen?", ["am Altar", "am Ambo", "an der Orgel"], 1, "Richtig. Der Ambo ist das Lesepult.")),
+ end(12, "Darf man an Gott zweifeln?"),
 ])
-P["gaudete"] = ("13. Dezember · Woche 3", "Gaudete und Lucia", "Freude und Licht in der Mitte des Advents",
- ("Freut euch im Herrn zu jeder Zeit! Noch einmal sage ich: Freut euch!", "Phil 4,4"), 15, "Mach heute jemandem ein ehrliches Kompliment.", [
- slide("Lesen", "Rosa – ein heller werdendes Violett",
-  '<div class="read"><p>Der 3. Adventssonntag heißt nach dem ersten Wort der Eröffnung <b>Gaudete</b>: „Freut euch!“. Mitten in der Zeit des Wartens '
-  'wird die Freude schon spürbar. Darum darf der Priester statt Violett ein <b>Rosa</b> tragen, und am Kranz brennt die dritte Kerze.</p>'
-  '<p>Rosa gibt es nur an zwei Sonntagen im Jahr: an Gaudete und am Sonntag <b>Laetare</b> in der Mitte der Fastenzeit.</p></div>'
-  + q("Was bedeutet <i>Gaudete</i>?", ["Kehrt um!", "Freut euch!", "Wacht auf!"], 1)
-  + q("An welchem anderen Sonntag ist Rosa möglich?", ["Pfingsten", "Laetare in der Fastenzeit", "Palmsonntag"], 1)),
- slide("Aufgabe 1", "Die Farben des Kirchenjahres",
-  q("Advent und Fastenzeit", ["Violett", "Weiß", "Rot", "Grün"], 0)
+P["gaudete"] = ("13. Dezember · Woche 3", "Gaudete und Lucia", "Freude und Licht im Advent",
+ ("Freut euch!", "Phil 4,4"), 15, "Mach heute jemandem ein ehrliches Kompliment.", [
+ slide("Lesen", "Der rosa Sonntag",
+  '<div class="read"><p>Der 3. Advent heißt <b>Gaudete</b>. Das ist Latein und heißt: <b>Freut euch!</b></p>'
+  '<p>Weihnachten ist schon nah. Darum ist die Farbe heute oft <b>Rosa</b> – ein helleres Violett. Am Kranz brennt die dritte Kerze.</p></div>'
+  + q("Was heißt <i>Gaudete</i>?", ["Kehrt um!", "Freut euch!", "Wacht auf!"], 1)
+  + q("Wie viele Kerzen brennen heute am Adventskranz?", ["zwei", "drei", "vier"], 1)),
+ slide("Aufgabe 1", "Die Farben der Kirche",
+  q("Advent", ["Violett", "Weiß", "Rot", "Grün"], 0)
   + q("Weihnachten und Ostern", ["Violett", "Weiß", "Rot", "Grün"], 1)
-  + q("Pfingsten und Feste von Märtyrern", ["Violett", "Weiß", "Rot", "Grün"], 2, "Richtig. Rot steht für den Heiligen Geist – und für das Blut der Märtyrer.")
-  + q("Sonntage im Jahreskreis", ["Violett", "Weiß", "Rot", "Grün"], 3)),
+  + q("Pfingsten", ["Violett", "Weiß", "Rot", "Grün"], 2)
+  + q("normale Sonntage im Jahr", ["Violett", "Weiß", "Rot", "Grün"], 3)),
  slide("Lesen", "Lucia – die Leuchtende",
-  '<div class="read"><p>Lucia lebte um das Jahr 300 in <b>Syrakus</b> auf Sizilien. In der Christenverfolgung unter Kaiser Diokletian '
-  'blieb sie ihrem Glauben treu und starb als <b>Märtyrin</b>. Ihr Name kommt vom lateinischen <i>lux</i>: Licht.</p>'
-  '<p>In <b>Schweden</b> ist der 13. Dezember ein großes Fest. Nach dem alten Kalender war er die längste Nacht des Jahres. '
-  'Ein Mädchen trägt ein weißes Kleid und einen Kranz mit Lichtern auf dem Kopf.</p></div>'
-  + q("Woher stammt Lucia?", ["aus Stockholm", "aus Syrakus auf Sizilien", "aus Betlehem"], 1)
-  + q("Lucia war Märtyrin. Welche Farbe hätte ihr Fest – wäre heute nicht Sonntag Gaudete?", ["Rot", "Grün", "Violett"], 0,
-      "Richtig. Heute hat der Sonntag Vorrang, darum Rosa oder Violett.")),
+  '<div class="read"><p>Lucia lebte vor etwa 1700 Jahren auf der Insel <b>Sizilien</b>. Sie half armen Christen und blieb ihrem Glauben treu – bis zum Tod.</p>'
+  '<p>Ihr Name kommt von <i>lux</i>: <b>Licht</b>. In Schweden tragen Mädchen heute einen Kranz mit Lichtern auf dem Kopf.</p></div>'
+  + q("Was bedeutet der Name Lucia?", ["Licht", "Stern", "Freude"], 0)
+  + q("In welchem Land ist der Luciatag besonders bekannt?", ["Italien", "Schweden", "Spanien"], 1)),
  slide("Aufgabe 2", "Maria sagt Ja",
-  order(["Der Engel Gabriel kommt zu Maria nach Nazaret.", "Maria fragt: „Wie soll das geschehen?“", "Maria sagt: „Mir geschehe, wie du es gesagt hast.“",
-         "Maria besucht Elisabet.", "Maria singt das Magnificat."], "Lukas 1 in der richtigen Reihenfolge: Tippe die Karten nacheinander an.")),
+  order(["Ein Engel kommt zu Maria.", "Maria fragt: „Wie soll das gehen?“", "Maria sagt Ja.", "Maria besucht Elisabet.", "Maria singt ein Lied."],
+        "Tippe die Karten in der richtigen Reihenfolge an.")),
  slide("Aufgabe 3", "Ein ehrliches Kompliment",
-  multi("Welche Sätze sind ehrliche Komplimente? Wähle alle passenden.",
-        ["Du hast das Referat richtig gut erklärt.", "Danke, dass du mir geholfen hast – das war stark.", "Du spielst echt fair."],
+  multi("Welche Sätze sind gute Komplimente? Wähle alle passenden.",
+        ["Du hast das Referat richtig gut erklärt.", "Danke für deine Hilfe – das war stark.", "Du spielst echt fair."],
         ["Schöne Schuhe – die waren bestimmt teuer.", "Du bist gar nicht so schlecht, wie alle sagen."],
-        "Genau. Ein gutes Kompliment sieht, was jemand <b>tut</b> oder <b>kann</b> – ohne versteckten Stich.")),
+        "Genau! Ein gutes Kompliment lobt, was jemand <b>tut</b> oder <b>kann</b>.")),
  end(15, "Mach heute jemandem ein ehrliches Kompliment."),
 ])
-P["weihnachten"] = ("24. Dezember · Heiligabend", "Matthäus oder Lukas?", "Zwei Evangelien erzählen Weihnachten",
- ("Und das Wort ist Fleisch geworden und hat unter uns gewohnt.", "Joh 1,14"), 26, "Welche Weihnachtsgeschichte spricht dich mehr an – und warum?", [
- slide("Lesen", "Zwei Erzähler, eine Botschaft",
-  '<div class="read"><p>Von Jesu Geburt erzählen nur <b>zwei</b> der vier Evangelien: Matthäus und Lukas. Markus beginnt erst mit Johannes dem Täufer, '
-  'Johannes mit einem Lied über das „Wort“, das Mensch wird.</p>'
-  '<p>Matthäus erzählt aus der Sicht <b>Josefs</b> und schreibt für Menschen, die das Alte Testament gut kennen. Lukas erzählt aus der Sicht '
-  '<b>Marias</b> und hat ein Herz für die Armen und Ausgegrenzten. Man soll die beiden Geschichten nicht vermischen – jede hat ihre eigene Botschaft.</p></div>'
+P["weihnachten"] = ("24. Dezember · Heiligabend", "Matthäus oder Lukas?", "Zwei Bücher erzählen Weihnachten",
+ None, 26, "Was ist für dich das Wichtigste an Weihnachten?", [
+ slide("Lesen", "Zwei Weihnachtsgeschichten",
+  '<div class="read"><p>Nur zwei Evangelien erzählen von der Geburt Jesu: <b>Matthäus</b> und <b>Lukas</b>.</p>'
+  '<p>Bei <b>Lukas</b> kommen die Hirten zur Krippe. Bei <b>Matthäus</b> kommen die Sterndeuter mit einem Stern.</p>'
+  '<p>Beide erzählen anders – aber beide sagen: <b>Gott kommt zu uns.</b></p></div>'
   + q("Welche Evangelien erzählen von Jesu Geburt?", ["Markus und Johannes", "Matthäus und Lukas", "alle vier"], 1)),
- slide("Aufgabe 1", "Wer erzählt das? (1)",
-  q("Die Hirten auf dem Feld", MLK, 1) + q("Die Sterndeuter folgen einem Stern", MLK, 0)
-  + q("Ein Engel spricht im Traum zu Josef", MLK, 0) + q("Der Engel Gabriel besucht Maria", MLK, 1)
-  + q("Jesus wird in Betlehem geboren", MLK, 2, "Richtig – das erzählen beide.")),
- slide("Aufgabe 1", "Wer erzählt das? (2)",
-  q("Jesus liegt in einer Krippe", MLK, 1) + q("Die Familie flieht nach Ägypten", MLK, 0)
-  + q("Kaiser Augustus lässt alle Menschen zählen", MLK, 1)
-  + q("Maria ist die Mutter Jesu, Josef ihr Mann", MLK, 2, "Richtig – das steht bei beiden.")),
- slide("Aufgabe 2", "Bei Lukas",
-  order(["Kaiser Augustus befiehlt eine Volkszählung.", "Maria und Josef gehen nach Betlehem.", "Jesus wird geboren und in eine Krippe gelegt.",
-         "Ein Engel erscheint den Hirten.", "Die Hirten finden das Kind."], "Bring Lukas 2,1–16 in die richtige Reihenfolge.")),
- slide("Aufgabe 3", "Bei Matthäus",
-  order(["Sterndeuter sehen einen Stern aufgehen.", "In Jerusalem fragen sie König Herodes.", "Der Stern führt sie nach Betlehem.",
-         "Sie schenken Gold, Weihrauch und Myrrhe.", "Im Traum gewarnt, ziehen sie auf einem anderen Weg heim."], "Bring Matthäus 2,1–12 in die richtige Reihenfolge.")),
- slide("Aufgabe 4", "Weihnachten feiern",
-  q("„Das Wort ist Fleisch geworden“ (Joh 1,14) bedeutet:", ["Gott wird ein Mensch.", "Die Bibel wird gedruckt.", "Jesus lernt lesen."], 0)
-  + q("Welche liturgische Farbe hat die Weihnachtszeit?", ["Violett", "Weiß", "Grün"], 1)
+ slide("Aufgabe 1", "Wer erzählt das?",
+  q("Die Hirten auf dem Feld", MLK, 1) + q("Die Sterndeuter und der Stern", MLK, 0)
+  + q("Ein Engel spricht im Traum zu Josef", MLK, 0) + q("Jesus liegt in einer Krippe", MLK, 1)
+  + q("Jesus wird in Betlehem geboren", MLK, 2, "Richtig – das steht bei beiden.")),
+ slide("Aufgabe 2", "Die Geschichte bei Lukas",
+  order(["Maria und Josef gehen nach Betlehem.", "Jesus wird geboren und in eine Krippe gelegt.",
+         "Ein Engel erscheint den Hirten.", "Die Hirten finden das Kind."], "Tippe die Karten in der richtigen Reihenfolge an.")),
+ slide("Aufgabe 3", "Weihnachten feiern",
+  q("Welche Geschenke bringen die Sterndeuter?", ["Gold, Weihrauch, Myrrhe", "Brot, Wein, Öl", "Spielzeug und Süßigkeiten"], 0)
+  + q("Welche Farbe hat die Kirche an Weihnachten?", ["Violett", "Weiß", "Grün"], 1)
   + q("Viele orthodoxe Christen feiern Weihnachten am 7. Januar. Warum?",
-      ["Sie richten ihre Feste nach dem älteren julianischen Kalender.", "Sie feiern an diesem Tag Jesu Taufe.", "Jesus wurde im Januar geboren."], 0,
-      "Richtig. Gefeiert wird dasselbe: Gott wird Mensch – nur nach einem anderen Kalender.")
-  + q("Wann endet die Weihnachtszeit in der katholischen Kirche 2027?", ["an Silvester", "am Fest der Taufe des Herrn, 10. Januar", "am 27. Dezember"], 1)),
- end(26, "Matthäus oder Lukas – welche Geschichte spricht dich mehr an?"),
+      ["Sie benutzen einen anderen Kalender.", "Sie haben die Geburt vergessen.", "Jesus wurde im Januar geboren."], 0,
+      "Richtig. Sie feiern dasselbe Fest – nur nach einem anderen Kalender.")),
+ end(26, "Was ist für dich das Wichtigste an Weihnachten?"),
 ])
 
 def page(slug):
