@@ -7,5 +7,6 @@
   {"path": "gams/kl8-kirchenjahr-advent/", "schule": "GAMS", "klasse": "8", "titel": "Kirchenjahr und Advent", "untertitel": "Jahreskreis, liturgische Farben und Advent als Ankunft", "icon": "osterkerze"},
   {"path": "gams/kl8-kirchenjahr-weihnachten/", "schule": "GAMS", "klasse": "8", "titel": "Ein Jahr mit Jesus", "untertitel": "Kirchenjahr, liturgische Farben und Weihnachten bei Matthäus und Lukas", "icon": "osterkerze"},
   {"path": "gams/kl10-zwei-fenster/", "schule": "GAMS", "klasse": "10", "titel": "Zwei Fenster zur Wirklichkeit", "untertitel": "Urknall, Evolution und Genesis 1 – Glaube und Vernunft", "icon": "lektionar"},
-  {"path": "wegs/kl34-advent/", "schule": "WEGS", "klasse": "3/4", "titel": "Mein Adventstagebuch", "untertitel": "Barbara, Nikolaus, Maria, Lucia, der Engel bei Maria und Heiligabend", "icon": "osterkerze"}
+  {"path": "wegs/kl34-advent/", "schule": "WEGS", "klasse": "3/4", "titel": "Mein Adventstagebuch", "untertitel": "Barbara, Nikolaus, Maria, Lucia, der Engel bei Maria und Heiligabend", "icon": "osterkerze"},
+  {"path": "wegs/kl2-nikolaus/", "schule": "WEGS", "klasse": "2", "titel": "Der heilige Nikolaus", "untertitel": "Heimlich Gutes tun – die Legende von den drei Goldkugeln", "icon": "lektionar"}
 ]
