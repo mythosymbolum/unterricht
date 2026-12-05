@@ -1,0 +1,29 @@
+# STATUS — GAMS Kl. 6 (обновлено 06.12.2026)
+
+Этот файл — фактическое состояние. При расхождении с Jahresplanung он важнее.
+Jahresplanung агент НЕ меняет (только после «да» учителя). STATUS.md агент дополняет в журнале.
+
+## Пройдено (факт)
+
+- Kirchenjahr + liturgische Farben → `gams/kl6-kirchenjahr/`
+- Kirche als Gebäude + Gemeinschaft/Dienste → `gams/kl6-kirche/`
+- 03.12. Advent „Gott kommt an" → `gams/kl6-advent/`
+
+## Открытые вопросы (решает учитель)
+
+- «Maria sagt Ja: Verkündigung und Magnificat» (Lk 1) НЕ пройдена. Куда ставить — не решено (17.12? после каникул?).
+- 10.12.: 1-я половина Großprobe (готова, не публиковать). 2-я половина 45 мин: по плану Messe I/II в сокращённом виде, содержание не утверждено.
+- Notenschlüssel в Probe 10.12 временный → заменить на официальный (см. PROJEKT.md, раздел 6). Probe не публикуется, агент её не трогает.
+
+## Ближайшие четверги
+
+- 10.12.2026 — Großprobe 45 + урок 45 (Messe, сокращённо)
+- 17.12.2026 — Adventsgottesdienst 10:00; урок: Rückblick 10–15 мин → Weihnachten: Gott wird Mensch (Mt/Lk), Wahr-falsch-Spiel, Klassenabschluss
+- 24.12.–08.01. Weihnachtsferien
+- 14.01.2027 — Sequenz 3 Josef: Eigenständig werden / Hoffnung
+- 21.01. Josefs Träume / Verkauft · 28.01. Josef in Ägypten · 04.02. Wiedersehen und Versöhnung
+- 11.02. Frühjahrsferien · ab 18.02. Sequenz 4
+
+## Журнал агента
+
+(агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
