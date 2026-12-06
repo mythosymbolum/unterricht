@@ -12,4 +12,12 @@
   - `Jahresplanung_KR6_EduPage_Import_…xlsx` — тот же план построчно
   - `STATUS.md` — что реально пройдено, открытые вопросы, журнал агента
 
+- `gams-kl8/` — 8. Klasse GAMS, четверг: Gruppe 1 = 1./2. Stunde, Gruppe 2 = 3./4. Stunde
+  - `PROJEKT.md`, `Jahresplanung_KR8_…docx`, `STATUS.md`
+
+## Общие правила для агента
+
+- В репо пушат несколько сессий: перед правками и перед каждым push делать `git pull --rebase origin main`.
+- Если в один день несколько классов — каждый класс строго по своему PROJEKT.md.
+
 Новые классы добавляются так же: папка `<schule>-kl<N>/` с PROJEKT.md, планами и STATUS.md.

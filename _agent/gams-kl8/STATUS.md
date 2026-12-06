@@ -1,0 +1,33 @@
+# STATUS — GAMS Kl. 8 (обновлено 06.12.2026)
+
+Фактическое состояние. При расхождении с Jahresplanung он важнее.
+Jahresplanung агент НЕ меняет. STATUS.md агент дополняет только в журнале.
+Две группы, обе в четверг: Gruppe 1 = 1./2. Stunde, Gruppe 2 = 3./4. Stunde. Обычно один пакет на обе; при различиях (Gottesdienste) — по группам.
+
+## Пройдено (факт)
+
+- Seq. 1 (LB1: Beziehung, Liebe, Grenzen, Ehe) — завершена
+- 12.11. LNW 1 написан и проверен (слабые места: Doppelgebot der Liebe, Zeichen/Bedeutung des Sakraments Ehe)
+- 26.11. Zehn Gebote → `gams/kl8-zehn-gebote/`
+- 03.12. Jahreskreis und liturgische Farben (+ Weihnachten Mt 1–2 / Lk 1–2, Brauchtum) → `gams/kl8-kirchenjahr-weihnachten/` (+ /loesung/), Kahoot создан
+- `gams/kl8-kirchenjahr-advent/` существует, на уроке не использовался
+
+## Ближайшие четверги
+
+- 10.12.2026 — обе группы: B1 Messe I: Eröffnung und Wortgottesdienst; B2 Bibel, Lesung, Evangelium, Predigt (Ambo, Lektionar, Evangelienbuch; Mini-Liturgieplan). Пакет ещё не готовили.
+- 17.12.2026 — Adventgottesdienst 10:00 (Herz Jesu). G1: B1 Eucharistie und Sendung, B2 подготовка к Gottesdienst. G2: Doppelstunde = Gottesdienst (Beobachtungskarte: Wort, Gebet, Zeichen, Dienste, Sendung); Sicherung 14.01.
+- Lernprodukt Seq. 3: Faltblatt «Kirchenjahr und Messe in 12 Begriffen»
+- 24.12.–08.01. Weihnachtsferien
+- 14.01.2027 — Vom Gottesdienst zum Sakrament + Taufe/Firmung/Eucharistie; G2 + Nachbereitung Gottesdienst. ВНИМАНИЕ: Beratungsbesuch (G1, 1. Stunde) — Unterrichtsentwurf делает учитель вместе с Claude отдельно; агент только напоминает и готовит обычный пакет.
+- 21.01. Buße, Krankensalbung / Ehe, Weihe · 28.01. Pfarrei–Bistum–Weltkirche / Ämter, Laien · 04.02. Urkirche bis Reformation / II. Vatikanum
+- 11.02. Frühjahrsferien
+- LNW 2: 04.03.2027 · LNW 3: 10.06.2027
+
+## Открытые вопросы (решает учитель)
+
+- KI-Bild-LNW «Sakrament» — только идея, НЕ включать без прямого указания.
+- Notenschlüssel: в проекте 8 класса «брать с листа учеников», а по Lehrerkonferenz 07.12.2022 для всей Mittelschule действует процентный ключ (см. gams-kl6/PROJEKT.md). Уточнить до LNW 2.
+
+## Журнал агента
+
+(агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
