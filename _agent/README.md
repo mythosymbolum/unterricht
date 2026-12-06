@@ -15,6 +15,9 @@
 - `gams-kl8/` — 8. Klasse GAMS, четверг: Gruppe 1 = 1./2. Stunde, Gruppe 2 = 3./4. Stunde
   - `PROJEKT.md`, `Jahresplanung_KR8_…docx`, `STATUS.md`
 
+- `gams-kl10/` — 10. Klasse GAMS (M10), четверг 5./6. Stunde
+  - `PROJEKT.md`, `Jahresplanung_KR10_2026-2027.md` (перенос docx-плана), `Jahresstoffverteilungsplan_KR10_EduPage_…xlsx`, `STATUS.md`
+
 ## Общие правила для агента
 
 - В репо пушат несколько сессий: перед правками и перед каждым push делать `git pull --rebase origin main`.
