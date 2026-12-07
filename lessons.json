@@ -86,5 +86,29 @@
     "titel": "Fit für die Probe",
     "untertitel": "Wiederholung: Kirchenjahr, liturgische Farben, Kirchengebäude",
     "icon": "osterkerze"
+  },
+  {
+    "path": "gams/kl6-messe/",
+    "schule": "GAMS",
+    "klasse": "6",
+    "titel": "Die heilige Messe",
+    "untertitel": "Wort und Mahl – die vier Teile der Messe",
+    "icon": "kelch"
+  },
+  {
+    "path": "gams/kl8-wortgottesdienst/",
+    "schule": "GAMS",
+    "klasse": "8",
+    "titel": "Gott spricht",
+    "untertitel": "Eröffnung und Wortgottesdienst in der Messe",
+    "icon": "ambo"
+  },
+  {
+    "path": "gams/kl10-religionskritik/",
+    "schule": "GAMS",
+    "klasse": "10",
+    "titel": "Ist Religion nur Menschenwerk?",
+    "untertitel": "Religionskritik: Feuerbach, Marx, Freud",
+    "icon": "kreuz"
   }
 ]
