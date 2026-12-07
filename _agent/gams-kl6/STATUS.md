@@ -27,3 +27,4 @@ Jahresplanung агент НЕ меняет (только после «да» у�
 ## Журнал агента
 
 (агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
+- 07.12.2026 · Kl. 6 · Do 10.12. (45 Min. nach Großprobe): „Die heilige Messe“ (Messe I+II kompakt), Präsentation 10 Folien, AB 1–2, Lösung, Verlaufsplan, QR · https://mythosymbolum.github.io/unterricht/gams/kl6-messe/ · offen: Platz für „Maria sagt Ja“ (Varianten im Bericht), Notenschlüssel der Probe (agent fasst Probe nicht an)

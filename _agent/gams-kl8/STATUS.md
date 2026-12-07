@@ -31,3 +31,4 @@ Jahresplanung агент НЕ меняет. STATUS.md агент дополня�
 ## Журнал агента
 
 (агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
+- 07.12.2026 · Kl. 8 (G1+G2) · Do 10.12.: „Gott spricht – Eröffnung und Wortgottesdienst“ (B1 Messe I, B2 Bibel/Lesung/Evangelium/Predigt, Mini-Liturgieplan), Präsentation 13 Folien, AB 1–2, Lösungen, Tafelbild + Lückentext, Verlaufsplan, QR · https://mythosymbolum.github.io/unterricht/gams/kl8-wortgottesdienst/ · offen: Kahoot nicht erstellt (nur auf Wunsch); Unterrichtsentwurf Beratungsbesuch 14.01. (G1) steht aus
