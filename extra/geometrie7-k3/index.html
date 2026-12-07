@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Равенство треугольников: К-3</title>
+<meta name="claude:search" content="Интерактивный тренажёр по геометрии 7 класса (Погорелов) к контрольной К-3: признаки равенства треугольников и равнобедренный треугольник. Теория с рисунками, пошаговая сборка доказательств, разбор четырёх вариантов контрольной и тест для самопроверки. Похоже на тетрадь в клетку с конспектом и задачами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=PT+Sans:wght@400;700&family=Neucha&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбный репетитор, спокойно и по делу
+   IDEA: школьная тетрадь в клетку с конспектом, чертежами и задачами
+   PICTURE: чертежи-треугольники, которые подсвечиваются по шагам доказательства
+   COLOUR and TYPE: бумага + синяя ручка + красная ручка учителя; Rubik / PT Sans / Neucha на чертежах
+   LAYOUT: одна колонка разделов, липкое меню, карточки-задачи */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf4,#12161d);--grid:light-dark(#e3eaf5,#1b2230);--ink:light-dark(#1b2440,#e8ecf4);--mute:light-dark(#5b6580,#9aa6bd);--pen:light-dark(#2251c7,#86a6ff);--red:light-dark(#cf3a3f,#ff7f83);--ok:light-dark(#1f8a70,#5fd3b3);--card:light-dark(#ffffff,#1a202a);--line:light-dark(#cfd6e4,#2e3747);--f1:light-dark(#2251c72e,#86a6ff33);--f2:light-dark(#e98a1a33,#f5a54a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+.band{padding:clamp(28px,4vw,56px) 0}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,14px);max-width:1000px;margin:0 auto;scrollbar-width:none}
+.scroll a{flex:none;padding:8px 12px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.scroll a:hover{background:var(--grid)}
+</style>
+<nav class="nav"><div class="scroll">
+<a href="#start">Начало</a><a href="#words">Словарик</a><a href="#eq">1. Равные треугольники</a><a href="#crit">2. Признаки</a><a href="#help">3. Подсказки</a><a href="#iso">4. Равнобедренный</a><a href="#form">5. Оформление</a><a href="#var">6. Разбор К-3</a><a href="#test">7. Тест</a><a href="#cheat">Шпаргалка</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em}
+.lead{color:var(--mute)}
+.heroFig{background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--red);border-radius:16px;padding:14px}
+.heroFig svg{width:100%;height:auto;display:block}
+#t2{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.on #t2{transform:translateX(-190px)}
+.prog{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.plan{margin:14px 0 0;padding-left:1.2em}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" id="start"><div class="wrap hero">
+<div>
+<h1>Равенство треугольников — готовимся к контрольной К-3</h1>
+<p>Геометрия, 7 класс, Погорелов. Здесь всё, что нужно на завтра: что значит «треугольники равны», три признака, равнобедренный треугольник и как красиво записать доказательство.</p>
+<p class="lead">Иди по разделам сверху вниз. В каждом есть задания — нажимай, проверяй себя. Доказательства собираются по шагам: ты выбираешь, <i>почему</i> верен каждый шаг.</p>
+<div class="prog"><span class="chip" id="pg1">Доказательств собрано: 0 из 8</span><span class="chip" id="pg2">Тест: ещё не пройден</span></div>
+</div>
+<div class="heroFig" id="hf">
+<svg viewBox="0 0 400 210" role="img" aria-label="Два равных треугольника совмещаются наложением">
+<g id="t1"><polygon points="30,180 120,40 175,180" fill="var(--f1)" stroke="var(--pen)" stroke-width="2.5"/>
+<text x="18" y="198" class="lb">A</text><text x="120" y="30" class="lb">B</text><text x="185" y="198" class="lb">C</text></g>
+<g id="t2"><polygon points="220,180 310,40 365,180" fill="var(--f2)" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="216" y="202" class="lb">A₁</text><text x="324" y="38" class="lb">B₁</text><text x="378" y="202" class="lb">C₁</text></g>
+</svg>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="hb">Наложить ▸</button><span class="lead" style="font-size:15px">Равные треугольники совпадают при наложении.</span></div>
+</div>
+</div></header>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.gl div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.gl b{color:var(--pen)}
+.simple{color:var(--mute);font-style:italic}
+</style>
+<section class="band" id="words"><div class="wrap">
+<h2>Словарик: слова из задач простым языком</h2>
+<p>Если в задаче встретилось непонятное слово — загляни сюда.</p>
+<div class="gl">
+<div><b>Вершина</b> — «уголок» треугольника, точка, где сходятся две стороны. Вершины обозначают большими буквами: A, B, C.</div>
+<div><b>Сторона</b> — отрезок между двумя вершинами. Называется двумя буквами: AB, BC.</div>
+<div><b>Угол ∠A</b> — угол при вершине A, «насколько раскрыты» две стороны.</div>
+<div><b>Равные треугольники</b> — одинаковые, как два листа, вырезанные по одному шаблону. Если наложить — совпадут полностью.</div>
+<div><b>Соответствующие элементы</b> — «пары-близнецы»: сторона одного треугольника и такая же сторона другого.</div>
+<div><b>Признак равенства</b> — правило-«пропуск»: проверил три вещи — и можно уверенно сказать, что треугольники равны.</div>
+<div><b>Доказать</b> — объяснить по шагам, <i>почему</i> это правда, ссылаясь на правила, а не на «видно по рисунку».</div>
+<div><b>Середина отрезка</b> — точка, которая делит отрезок на две равные половинки.</div>
+<div><b>Отрезки пересекаются</b> — перекрещиваются, как буква X.</div>
+<div><b>Вертикальные углы</b> — углы «напротив друг друга» у буквы X. Они всегда равны.</div>
+<div><b>Смежные углы</b> — два угла «рядом» на прямой линии. Вместе дают 180° (прямую линию).</div>
+<div><b>Перпендикулярны (⊥)</b> — стоят друг к другу «буквой Г», под прямым углом 90°.</div>
+<div><b>Равнобедренный треугольник</b> — у него две стороны одинаковые, как у «домика»-крыши.</div>
+<div><b>Боковые стороны и основание</b> — две одинаковые стороны — боковые («скаты крыши»), третья — основание («пол»).</div>
+<div><b>Медиана</b> — отрезок из вершины в <i>середину</i> противоположной стороны.</div>
+<div><b>Биссектриса</b> — отрезок, который делит угол <i>пополам</i>.</div>
+<div><b>Высота</b> — отрезок из вершины, падающий на сторону <i>под прямым углом</i>, как отвес.</div>
+<div><b>Ч.т.д.</b> — «что и требовалось доказать». Пишут в конце доказательства.</div>
+</div>
+</div></section>
+
+<style>
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);margin:16px 0}
+.rule{border-left:4px solid var(--pen);padding:10px 14px;background:color-mix(in srgb,var(--pen) 8%,var(--card));border-radius:0 12px 12px 0;margin:12px 0}
+.rule.red{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.corr{display:inline-grid;grid-template-columns:repeat(3,2.4em);font:26px Neucha,cursive;text-align:center;gap:2px 0;margin:6px 0;padding:6px 10px;background:var(--bg);border-radius:10px}
+.c0{color:var(--pen)}.c1{color:var(--red)}.c2{color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.opts button.no{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opts button.yes{border-color:var(--ok);color:var(--ok);font-weight:700}
+.fb{min-height:1.5em;font-weight:700}.fb.g{color:var(--ok)}.fb.r{color:var(--red)}
+.ghost{background:transparent}
+.primary{background:var(--pen);color:#fff;border-color:var(--pen)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="eq"><div class="wrap">
+<h2>1. Что значит «треугольники равны»</h2>
+<p>Треугольники <b>равны</b>, если у них соответственно равны стороны и соответственно равны углы. Главное слово — <b>соответственно</b>: какая вершина какой отвечает, видно по <b>порядку букв</b> в записи.</p>
+<div class="card">
+<p style="margin-top:0">Запись <b>ΔABC = ΔPMK</b> (вариант 1) читается так: подпиши одно название под другим.</p>
+<div class="corr"><span class="c0">A</span><span class="c1">B</span><span class="c2">C</span><span class="c0">P</span><span class="c1">M</span><span class="c2">K</span></div>
+<p>Буквы в одном столбике — соответствующие вершины: A↔P, B↔M, C↔K. Отсюда:</p>
+<div class="rule">AB = PM (1-я и 2-я буквы) · BC = MK (2-я и 3-я) · AC = PK (1-я и 3-я)<br>∠A = ∠P · ∠B = ∠M · ∠C = ∠K</div>
+<p>Значит, если AB = 5 см, BC = 10 см, ∠C = 36°, то <b>PM = 5 см, MK = 10 см, ∠K = 36°</b>. Это и есть всё задание №1.</p>
+<div class="rule red">Ловушка: не смотри на рисунок и не угадывай «по похожести». Смотри только на порядок букв.</div>
+</div>
+<div class="card" id="trainer">
+<h3>Тренажёр: найди соответствующий элемент</h3>
+<div id="trQ"></div>
+<button class="ghost" id="trN">Другой пример ↻</button>
+</div>
+</div></section>
+
+<style>
+.fig svg{width:100%;height:auto;display:block;max-height:340px}
+.ln{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.hl{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.mk{stroke:var(--ink);stroke-width:1.7;fill:none}
+.hk{stroke:var(--red);stroke-width:2.4;fill:none}
+.arc{fill:none}
+.pt{fill:var(--ink)}
+.lb{fill:var(--ink);font:19px Neucha,cursive;text-anchor:middle}
+.f1{fill:var(--f1)}.f2{fill:var(--f2)}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.crit .card{margin:0}
+.crit h3{color:var(--pen)}
+.tag{display:inline-block;font:15px Rubik,sans-serif;background:var(--pen);color:#fff;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+@media(max-width:860px){.crit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="crit"><div class="wrap">
+<h2>2. Три признака равенства треугольников</h2>
+<p>Признак — это «минимум», который достаточно проверить, чтобы сказать: треугольники равны. Не нужно проверять все 6 элементов — хватает трёх правильных. На рисунках одинаковые чёрточки — равные стороны, одинаковые дужки — равные углы.</p>
+<div class="crit">
+<div class="card"><span class="tag">1-й признак</span><h3>Две стороны и угол между ними</h3><div class="fig" id="c1"></div><p>Если AB = A₁B₁, AC = A₁C₁ и ∠A = ∠A₁, то ΔABC = ΔA₁B₁C₁.</p><p class="lead">Угол обязательно <b>между</b> этими сторонами!</p><p class="simple">Проще: две «руки» одинаковой длины и одинаково раскрыты между ними.</p></div>
+<div class="card"><span class="tag">2-й признак</span><h3>Сторона и два прилежащих угла</h3><div class="fig" id="c2"></div><p>Если AC = A₁C₁, ∠A = ∠A₁ и ∠C = ∠C₁, то ΔABC = ΔA₁B₁C₁.</p><p class="lead">Углы — на концах этой стороны.</p><p class="simple">Проще: одна сторона и два угла, которые её «держат» с двух концов.</p></div>
+<div class="card"><span class="tag">3-й признак</span><h3>Три стороны</h3><div class="fig" id="c3"></div><p>Если AB = A₁B₁, BC = B₁C₁ и AC = A₁C₁, то ΔABC = ΔA₁B₁C₁.</p><p class="lead">Углы не нужны вообще.</p><p class="simple">Проще: из трёх одинаковых палочек можно сложить только один треугольник.</p></div>
+</div>
+<div class="card"><h3>Проверь: какой это признак?</h3><div id="whichQ"></div></div>
+</div></section>
+
+<style>
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.helps .card{margin:0}
+</style>
+<section class="band" id="help"><div class="wrap">
+<h2>3. Откуда брать равенства</h2>
+<p>В задаче почти никогда не дают все три пары сразу. Недостающие пары берутся из этих «подсказок» — запомни их, это половина успеха.</p>
+<div class="helps">
+<div class="card"><h3>Вертикальные углы</h3><div class="fig" id="h1"></div><p>Две прямые пересеклись — противоположные углы <b>равны</b>.</p></div>
+<div class="card"><h3>Смежные углы</h3><div class="fig" id="h2"></div><p>Сумма смежных углов <b>180°</b>. Если два угла равны, то и смежные с ними равны.</p></div>
+<div class="card"><h3>Общая сторона</h3><div class="fig" id="h3"></div><p>Сторона, которая есть у обоих треугольников, <b>равна сама себе</b>.</p></div>
+<div class="card"><h3>Середина отрезка</h3><div class="fig" id="h4"></div><p>O — середина AB, значит <b>AO = OB</b>. Половины равных отрезков тоже равны.</p></div>
+<div class="card"><h3>Перпендикуляр</h3><p>AB ⊥ BD означает, что <b>∠ABD = 90°</b>. Два прямых угла равны между собой.</p></div>
+<div class="card"><h3>Общий угол</h3><p>Если у двух треугольников один и тот же угол (например ∠C), он <b>общий</b> — равен сам себе.</p></div>
+</div>
+</div></section>
+
+<style>
+.isoBtns{display:flex;flex-wrap:wrap;gap:8px}
+.isoBtns button[aria-pressed=true]{background:var(--pen);color:#fff;border-color:var(--pen)}
+</style>
+<section class="band" id="iso"><div class="wrap">
+<h2>4. Равнобедренный треугольник</h2>
+<div class="two">
+<div>
+<p>Треугольник <b>равнобедренный</b>, если у него две стороны равны. Равные стороны — <b>боковые</b>, третья — <b>основание</b>.</p>
+<div class="rule"><b>Теорема 1.</b> В равнобедренном треугольнике <b>углы при основании равны</b>.<br><span class="simple">Проще: у «крыши» оба нижних угла одинаковые.</span></div>
+<div class="rule"><b>Теорема 2 (обратная).</b> Если в треугольнике <b>два угла равны</b>, то он равнобедренный.<br><span class="simple">Проще: видишь два равных угла — значит, и две стороны равны.</span></div>
+<div class="rule"><b>Теорема 3.</b> Медиана, проведённая к основанию, является и <b>биссектрисой</b>, и <b>высотой</b>.<br><span class="simple">Проще: линия из верхушки «крыши» в середину «пола» делит верхний угол пополам и стоит ровно под 90°.</span></div>
+<div class="rule red">Как найти основание: это сторона, <b>не</b> равная двум другим. В ΔABC с AB = BC основание — AC, а углы при основании — ∠A и ∠C.</div>
+</div>
+<div class="card" style="margin:0">
+<div class="fig" id="isoF"></div>
+<div class="isoBtns" id="isoB"><button data-k="m" aria-pressed="false">Медиана</button><button data-k="b" aria-pressed="false">Биссектриса</button><button data-k="h" aria-pressed="false">Высота</button></div>
+<p id="isoT" class="lead">Нажимай кнопки: BD — одновременно медиана, биссектриса и высота.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.tpl{font:18px/1.7 Neucha,cursive;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:14px 18px;white-space:normal}
+.tpl b{font-family:"PT Sans",sans-serif}
+ol.alg li{margin:6px 0}
+</style>
+<section class="band" id="form"><div class="wrap">
+<h2>5. Как оформить доказательство</h2>
+<div class="two">
+<div>
+<h3>Алгоритм</h3>
+<ol class="alg">
+<li>Перерисуй чертёж и <b>отметь</b> чёрточками и дужками всё, что дано. <span class="simple">Так сразу видно, чего не хватает.</span></li>
+<li>Найди <b>два треугольника</b>, в которых нужные отрезки (или углы) — стороны.</li>
+<li>Собери <b>три пары</b> равных элементов: из условия + подсказки из раздела 3.</li>
+<li>Назови <b>признак</b>.</li>
+<li>Сделай <b>вывод</b>: нужные отрезки равны как соответствующие элементы.</li>
+</ol>
+</div>
+<div class="tpl">
+<b>Дано:</b> AM ∩ KP = O, AO = OM, KO = OP.<br><b>Доказать:</b> PM = KA.<br><b>Доказательство.</b><br>
+Рассмотрим ΔAOK и ΔMOP:<br>
+1) AO = OM (по условию);<br>
+2) KO = OP (по условию);<br>
+3) ∠AOK = ∠MOP (вертикальные).<br>
+Значит, ΔAOK = ΔMOP по 1-му признаку.<br>
+Следовательно, KA = PM как соответствующие стороны равных треугольников. <b>Ч.т.д.</b>
+</div>
+</div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pf{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.pfig{background:var(--bg);border-radius:12px;padding:8px}
+@media(max-width:700px){.pf{grid-template-columns:minmax(0,1fr)}.pfig svg{max-height:270px}}
+.psteps ol{padding-left:1.3em}
+.psteps li{margin:8px 0}
+.psteps li.ok span{color:var(--mute)}
+.psteps li.ok::marker{color:var(--ok);font-weight:700}
+.psteps li.cur{background:color-mix(in srgb,var(--pen) 7%,var(--card));border-radius:10px;padding:8px 10px}
+.q{color:var(--mute);font-size:15px;margin-top:2px}
+.give{margin-top:0;font-size:16px}
+.win{color:var(--ok);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.t1row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-size:18px}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.num{width:7em}
+</style>
+<section class="band" id="var"><div class="wrap">
+<h2>6. Разбор контрольной К-3 — все 4 варианта</h2>
+<p>Задачи с завтрашней контрольной будут такими же или очень похожими. Сначала попробуй сама, потом смотри решение.</p>
+<div class="tabs" role="tablist" id="vt"></div>
+<div id="vc"></div>
+</div></section>
+
+<style>
+.qq{border-top:1px solid var(--line);padding:14px 0}
+.qq:first-child{border-top:0}
+.qq p{margin:0 0 6px}
+.score{position:sticky;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;font-weight:700}
+.score button{background:transparent;color:var(--bg);border-color:var(--bg)}
+</style>
+<section class="band" id="test"><div class="wrap">
+<h2>7. Тест для самопроверки</h2>
+<p>14 коротких вопросов по всей теме. Засчитывается ответ с первой попытки.</p>
+<div class="card" id="quiz"></div>
+<div class="score"><span id="sc">Верно: 0 из 14</span><button id="qr">Начать заново</button></div>
+</div></section>
+
+<style>
+.cheat{columns:2 300px;column-gap:24px}
+.cheat .rule{break-inside:avoid}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="cheat"><div class="wrap">
+<h2>Шпаргалка на одну минуту</h2>
+<div class="cheat">
+<div class="rule">Порядок букв = соответствие: ΔABC = ΔPMK ⇒ A↔P, B↔M, C↔K.</div>
+<div class="rule">1-й признак: 2 стороны + угол <b>между</b> ними.</div>
+<div class="rule">2-й признак: сторона + 2 угла <b>на её концах</b>.</div>
+<div class="rule">3-й признак: 3 стороны.</div>
+<div class="rule">Вертикальные углы равны. Смежные в сумме 180°.</div>
+<div class="rule">Середина ⇒ две равные половинки. Перпендикуляр ⇒ 90°.</div>
+<div class="rule">Равнобедренный: боковые стороны равны, углы при основании равны.</div>
+<div class="rule">Два угла равны ⇒ треугольник равнобедренный.</div>
+<div class="rule">Медиана к основанию = биссектриса = высота.</div>
+<div class="rule red">Вывод всегда один: «…равны как соответствующие элементы равных треугольников».</div>
+</div>
+<footer>Удачи на контрольной! Если что-то непонятно — вернись к разделу и пройди задания ещё раз.</footer>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const U=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={p:[],best:null};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('k3geom')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('k3geom',JSON.stringify(store))}catch(e){}};
+const prog=()=>{$('#pg1').textContent='Доказательств собрано: '+store.p.length+' из 8';$('#pg2').textContent=store.best==null?'Тест: ещё не пройден':'Тест: лучший результат '+store.best+' из 14'};
+
+function draw(f,st={}){
+ const P=f.p,ks=Object.keys(P);let cx=0,cy=0;ks.forEach(k=>{cx+=P[k][0];cy+=P[k][1]});cx/=ks.length;cy/=ks.length;
+ const L=(a,b,c)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" class="${c}"/>`;
+ let o='';
+ (st.fill||[]).forEach((t,i)=>o+=`<polygon class="f${i+1}" points="${t.map(k=>P[k].join(',')).join(' ')}"/>`);
+ (f.s||[]).forEach(s=>o+=L(s[0],s[1],'ln'));
+ [...(f.m||[]),...(st.m||[])].forEach(m=>{
+  const c=m.c||'mk';
+  if(m.s){const[a,b]=m.s;if(m.h)o+=L(a,b,'hl');const p=P[a],q=P[b],d=U(p,q),n=[-d[1],d[0]],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,t=m.t||0;for(let i=0;i<t;i++){const k=(i-(t-1)/2)*5,x=mx+d[0]*k,y=my+d[1]*k;o+=`<line class="${c}" x1="${x-n[0]*7}" y1="${y-n[1]*7}" x2="${x+n[0]*7}" y2="${y+n[1]*7}"/>`}}
+  if(m.a){const[a,v,b]=m.a,V=P[v],u1=U(V,P[a]),u2=U(V,P[b]),sw=(u1[0]*u2[1]-u1[1]*u2[0])>0?1:0;for(let i=0;i<(m.n||1);i++){const r=(m.r||20)+i*5;o+=`<path class="${c} arc" d="M${V[0]+u1[0]*r} ${V[1]+u1[1]*r}A${r} ${r} 0 0 ${sw} ${V[0]+u2[0]*r} ${V[1]+u2[1]*r}"/>`}}
+  if(m.q){const[a,v,b]=m.q,V=P[v],u1=U(V,P[a]),u2=U(V,P[b]),s=12;o+=`<path class="${c} arc" d="M${V[0]+u1[0]*s} ${V[1]+u1[1]*s}L${V[0]+(u1[0]+u2[0])*s} ${V[1]+(u1[1]+u2[1])*s}L${V[0]+u2[0]*s} ${V[1]+u2[1]*s}"/>`}
+ });
+ if(!f.nl)ks.forEach(k=>{const p=P[k];let off=(f.lo||{})[k];if(!off){const d=U([cx,cy],p);off=[d[0]*17,d[1]*17]}o+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" class="pt"/><text x="${p[0]+off[0]}" y="${p[1]+off[1]+6}" class="lb">${(f.nm||{})[k]||k}</text>`});
+ return `<svg viewBox="${f.vb}" role="img">${o}</svg>`;
+}
+
+/* hero */
+$('#hb').addEventListener('click',()=>{const h=$('#hf');h.classList.toggle('on');$('#hb').textContent=h.classList.contains('on')?'Разъединить ◂':'Наложить ▸'});
+
+/* correspondence helpers */
+const mapEl=(e,from,to)=>e[0]==='∠'?'∠'+to[from.indexOf(e[1])]:e.split('').map(x=>to[from.indexOf(x)]).join('');
+const els=t=>[t[0]+t[1],t[1]+t[2],t[0]+t[2],'∠'+t[0],'∠'+t[1],'∠'+t[2]];
+const same=(a,b)=>a[0]==='∠'||b[0]==='∠'?a===b:a.split('').sort().join('')===b.split('').sort().join('');
+
+/* trainer */
+function trainer(){
+ const pool=shuf('ABCDEFKLMNOPRST'.split('')),t1=pool.slice(0,3).join(''),t2=pool.slice(3,6).join('');
+ const e=els(t1)[Math.floor(Math.random()*6)],ans=mapEl(e,t1,t2);
+ const col=s=>s.split('').map((x,i)=>`<span class="c${i}">${x}</span>`).join('');
+ $('#trQ').innerHTML=`<p>Известно: <b>Δ${t1} = Δ${t2}</b>. Какой элемент Δ${t2} равен <b>${e}</b>?</p><div class="corr">${col(t1)}${col(t2)}</div><div class="opts">${shuf(els(t2)).map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+ $('#trQ').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const fb=$('#trQ .fb');
+  if(same(b.dataset.v,ans)){b.classList.add('yes');fb.className='fb g';fb.textContent='Верно! '+e+' = '+ans}else{b.classList.add('no');fb.className='fb r';fb.textContent='Нет. Подпиши буквы друг под другом и посмотри на столбики.'}};
+}
+trainer();$('#trN').addEventListener('click',trainer);
+
+/* criteria figures */
+const pair={vb:"0 0 310 150",p:{A:[20,125],B:[75,28],C:[140,125],D:[170,125],E:[225,28],F:[290,125]},s:["AB","BC","AC","DE","EF","DF"],nm:{D:"A₁",E:"B₁",F:"C₁"},lo:{A:[-8,8],B:[0,-14],C:[8,8],D:[-6,8],E:[0,-14],F:[10,8]}};
+$('#c1').innerHTML=draw({...pair,m:[{s:"AB",t:1},{s:"DE",t:1},{s:"AC",t:2},{s:"DF",t:2},{a:"BAC"},{a:"EDF"}]});
+$('#c2').innerHTML=draw({...pair,m:[{s:"AC",t:1},{s:"DF",t:1},{a:"BAC"},{a:"EDF"},{a:"BCA",n:2},{a:"EFD",n:2}]});
+$('#c3').innerHTML=draw({...pair,m:[{s:"AB",t:1},{s:"DE",t:1},{s:"BC",t:2},{s:"EF",t:2},{s:"AC",t:3},{s:"DF",t:3}]});
+
+/* which criterion quiz */
+const WQ=[
+ {q:"AB = A₁B₁, BC = B₁C₁, ∠B = ∠B₁",a:0,e:"∠B лежит между сторонами AB и BC — 1-й признак."},
+ {q:"AC = A₁C₁, ∠A = ∠A₁, ∠C = ∠C₁",a:1,e:"Углы A и C — на концах стороны AC — 2-й признак."},
+ {q:"AB = A₁B₁, BC = B₁C₁, AC = A₁C₁",a:2,e:"Три стороны — 3-й признак."},
+ {q:"AB = A₁B₁, BC = B₁C₁, ∠A = ∠A₁",a:3,e:"∠A не между AB и BC. Такого признака нет — этого мало!"}];
+let wi=0;
+function which(){const w=WQ[wi%WQ.length],L=["1-й признак","2-й признак","3-й признак","Нельзя сказать"];
+ $('#whichQ').innerHTML=`<p><b>${w.q}</b>. Какой признак?</p><div class="opts">${L.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><button class="ghost" id="wn">Следующий ↻</button>`;
+ $('#whichQ').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='wn'){wi++;which();return}const fb=$('#whichQ .fb');
+  if(+b.dataset.i===w.a){b.classList.add('yes');fb.className='fb g';fb.textContent='Верно! '+w.e}else{b.classList.add('no');fb.className='fb r';fb.textContent='Нет. Проверь: где находится угол относительно сторон?'}};
+}
+which();
+
+/* helper figures */
+$('#h1').innerHTML=draw({vb:"0 0 220 150",p:{A:[20,25],B:[200,125],C:[20,125],D:[200,25],O:[110,75]},s:["AB","CD"],nl:1,m:[{a:"AOC",r:24},{a:"DOB",r:24}]});
+$('#h2').innerHTML=draw({vb:"0 0 220 150",p:{A:[15,120],B:[205,120],O:[110,120],C:[165,30]},s:["AB","OC"],nl:1,m:[{a:"COB",r:22},{a:"AOC",n:2,r:22}]});
+$('#h3').innerHTML=draw({vb:"0 0 220 150",p:{A:[25,80],B:[110,20],C:[110,135],D:[195,80]},s:["AB","AC","BD","CD"],m:[{s:"BC",h:1,c:"hk"}]});
+$('#h4').innerHTML=draw({vb:"0 0 220 110",p:{A:[20,60],O:[110,60],B:[200,60]},s:["AB"],lo:{A:[0,-18],O:[0,-18],B:[0,-18]},m:[{s:"AO",t:1},{s:"OB",t:1}]});
+
+/* isosceles */
+const isoF={vb:"0 0 300 260",p:{B:[150,25],A:[40,225],C:[260,225],D:[150,225]},s:["AB","BC","AC","BD"],lo:{D:[0,20]},m:[{s:"AB",t:2},{s:"BC",t:2},{a:"BAD",r:24},{a:"BCD",r:24}]};
+const isoM={m:[{s:"AD",t:1,c:"hk"},{s:"DC",t:1,c:"hk"}],b:[{a:"ABD",r:34,c:"hk"},{a:"DBC",r:34,c:"hk"}],h:[{q:"BDA",c:"hk"}]};
+const isoTx={m:"Медиана: D — середина основания, AD = DC.",b:"Биссектриса: ∠ABD = ∠DBC.",h:"Высота: BD ⊥ AC, ∠BDA = 90°."};
+const isoOn=new Set();
+const isoPaint=()=>{let m=[];isoOn.forEach(k=>m=m.concat(isoM[k]));$('#isoF').innerHTML=draw(isoF,{m});$('#isoT').textContent=isoOn.size?[...isoOn].map(k=>isoTx[k]).join(' '):'Нажимай кнопки: BD — одновременно медиана, биссектриса и высота.'};
+$('#isoB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;isoOn.has(k)?isoOn.delete(k):isoOn.add(k);b.setAttribute('aria-pressed',isoOn.has(k));isoPaint()});
+isoPaint();
+
+/* proofs */
+const P1="по 1-му признаку (две стороны и угол между ними)",P2="по 2-му признаку (сторона и прилежащие углы)",P3="по 3-му признаку (три стороны)";
+const CR="как соответствующие стороны равных треугольников";
+const crit=h=>({a:[P1,P2,P3],h:h||"Посмотри, какие у тебя три пары: стороны или углы, и где угол."});
+const F={
+ v1a:{vb:"0 0 280 300",p:{A:[50,40],P:[220,60],O:[140,150],K:[60,240],M:[230,260]},s:["AK","PM","AM","KP"],lo:{O:[20,-2]}},
+ v1b:{vb:"0 0 280 270",p:{C:[140,30],A:[40,230],B:[240,230],M:[90,130],K:[190,130]},s:["AB","AC","BC","AK","BM"]},
+ v2a:{vb:"0 0 280 280",p:{A:[50,30],C:[230,30],B:[50,240],D:[230,240]},s:["AB","CD","BD","AD","CB"]},
+ v2b:{vb:"0 0 290 270",p:{B:[145,30],A:[25,230],C:[265,230],E:[95,230],D:[195,230]},s:["AB","BC","AC","BE","BD"],lo:{E:[0,22],D:[0,22]}},
+ v3a:{vb:"0 0 290 280",p:{M:[95,35],P:[195,35],K:[35,240],B:[255,240]},s:["MK","PB","KB","MB","KP"]},
+ v3b:{vb:"0 0 290 270",p:{B:[145,30],A:[25,230],C:[265,230],K:[105,230],M:[185,230]},s:["AB","BC","AC","BK","BM"],lo:{K:[0,22],M:[0,22]},m:[{a:"BKA",r:18},{a:"BMC",r:18}]},
+ v4a:{vb:"0 0 260 310",p:{K:[60,20],B:[60,95],D:[60,215],M:[60,290],A:[210,30],C:[210,280]},s:["KM","AB","AD","CB","CD"],lo:{K:[-18,0],B:[-18,0],D:[-18,0],M:[-18,0]},m:[{a:"ABK",r:18},{a:"CDM",r:18}]},
+ v4b:{vb:"0 0 280 270",p:{C:[140,30],A:[40,230],B:[240,230],P:[80,150],O:[200,150]},s:["AB","AC","BC","AO","BP"]}
+};
+const PR={
+ v1a:{f:F.v1a,tri:[["A","O","K"],["M","O","P"]],g:"AM и KP пересекаются в точке O, O — середина каждого из них.",d:"PM = KA.",intro:"Рассмотрим ΔAOK и ΔMOP (они закрашены).",st:[
+  {t:"AO = OM",a:["O — середина AM","AO — общая сторона","вертикальные углы"],m:[{s:"AO",t:1,h:1,c:"hk"},{s:"OM",t:1,h:1,c:"hk"}]},
+  {t:"KO = OP",a:["O — середина KP","смежные углы","по 3-му признаку"],m:[{s:"KO",t:2,h:1,c:"hk"},{s:"OP",t:2,h:1,c:"hk"}]},
+  {t:"∠AOK = ∠MOP",a:["вертикальные углы","смежные углы","углы при основании"],m:[{a:"AOK",c:"hk"},{a:"MOP",c:"hk"}],h:"Эти углы образованы двумя пересекающимися прямыми и лежат напротив друг друга."},
+  {t:"ΔAOK = ΔMOP",...crit("Две стороны и угол между ними — какой это признак?")},
+  {t:"KA = PM",a:[CR,"по условию","вертикальные углы"],m:[{s:"AK",h:1,c:"hk"},{s:"PM",h:1,c:"hk"}]}],end:"Следовательно, PM = KA. Что и требовалось доказать."},
+ v1b:{f:F.v1b,tri:[["A","K","C"],["B","M","C"]],g:"ΔABC равнобедренный, AB — основание; M — середина AC, K — середина BC.",d:"AK = BM.",intro:"Рассмотрим ΔAKC и ΔBMC.",st:[
+  {t:"AC = BC",a:["боковые стороны равнобедренного треугольника","AC — общая сторона","вертикальные углы"],m:[{s:"AC",t:1,h:1,c:"hk"},{s:"BC",t:1,h:1,c:"hk"}]},
+  {t:"CK = CM",a:["это половины равных сторон (K и M — середины)","общая сторона","по 1-му признаку"],m:[{s:"CK",t:2,c:"hk"},{s:"CM",t:2,c:"hk"}]},
+  {t:"∠C — общий",a:["это один и тот же угол обоих треугольников","вертикальные углы","углы при основании"],m:[{a:"ACB",r:26,c:"hk"}]},
+  {t:"ΔAKC = ΔBMC",...crit()},
+  {t:"AK = BM",a:[CR,"по условию","M и K — середины"],m:[{s:"AK",h:1,c:"hk"},{s:"BM",h:1,c:"hk"}]}],end:"Следовательно, AK = BM. Что и требовалось доказать."},
+ v2a:{f:F.v2a,tri:[["A","B","D"],["C","D","B"]],g:"AB = CD, AB ⊥ BD, CD ⊥ BD.",d:"AD = CB.",intro:"Рассмотрим ΔABD и ΔCDB.",st:[
+  {t:"AB = CD",a:["по условию","общая сторона","боковые стороны"],m:[{s:"AB",t:1,h:1,c:"hk"},{s:"CD",t:1,h:1,c:"hk"}]},
+  {t:"BD — общая сторона",a:["она есть у обоих треугольников","по условию","это середина"],m:[{s:"BD",t:2,h:1,c:"hk"}]},
+  {t:"∠ABD = ∠CDB = 90°",a:["AB ⊥ BD и CD ⊥ BD","вертикальные углы","углы при основании"],m:[{q:"ABD",c:"hk"},{q:"CDB",c:"hk"}]},
+  {t:"ΔABD = ΔCDB",...crit("Прямой угол лежит между AB и BD — значит, между двумя сторонами.")},
+  {t:"AD = CB",a:[CR,"по условию","диагонали"],m:[{s:"AD",h:1,c:"hk"},{s:"CB",h:1,c:"hk"}]}],end:"Следовательно, AD = CB. Что и требовалось доказать."},
+ v2b:{f:F.v2b,tri:[["A","B","E"],["C","B","D"]],g:"ΔABC равнобедренный, AC — основание; E, D на AC, AE = CD.",d:"BE = BD.",intro:"Рассмотрим ΔABE и ΔCBD.",st:[
+  {t:"AB = CB",a:["боковые стороны равнобедренного треугольника","общая сторона","по условию"],m:[{s:"AB",t:1,h:1,c:"hk"},{s:"BC",t:1,h:1,c:"hk"}]},
+  {t:"∠A = ∠C",a:["углы при основании равнобедренного треугольника","вертикальные углы","смежные углы"],m:[{a:"BAE",c:"hk"},{a:"BCD",c:"hk"}]},
+  {t:"AE = CD",a:["по условию","общая сторона","E и D — середины"],m:[{s:"AE",t:2,h:1,c:"hk"},{s:"CD",t:2,h:1,c:"hk"}]},
+  {t:"ΔABE = ΔCBD",...crit("∠A лежит между AB и AE, ∠C — между CB и CD.")},
+  {t:"BE = BD",a:[CR,"по условию","BE и BD — медианы"],m:[{s:"BE",h:1,c:"hk"},{s:"BD",h:1,c:"hk"}]}],end:"Следовательно, BE = BD. Что и требовалось доказать."},
+ v3a:{f:F.v3a,tri:[["M","K","B"],["P","B","K"]],g:"MK = PB, ∠MKB = ∠PBK.",d:"BM = KP.",intro:"Рассмотрим ΔMKB и ΔPBK.",st:[
+  {t:"MK = PB",a:["по условию","общая сторона","вертикальные углы"],m:[{s:"MK",t:1,h:1,c:"hk"},{s:"PB",t:1,h:1,c:"hk"}]},
+  {t:"KB — общая сторона",a:["она есть у обоих треугольников","по условию","это основание"],m:[{s:"KB",t:2,h:1,c:"hk"}]},
+  {t:"∠MKB = ∠PBK",a:["по условию","вертикальные углы","смежные углы"],m:[{a:"MKB",c:"hk"},{a:"PBK",c:"hk"}]},
+  {t:"ΔMKB = ΔPBK",...crit("∠MKB лежит между MK и KB.")},
+  {t:"BM = KP",a:[CR,"по условию","общая сторона"],m:[{s:"MB",h:1,c:"hk"},{s:"KP",h:1,c:"hk"}]}],end:"Следовательно, BM = KP. Что и требовалось доказать."},
+ v3b:{f:F.v3b,tri:[["K","B","M"]],g:"ΔABC равнобедренный, AC — основание; K, M на AC, ∠BKA = ∠BMC.",d:"BK = BM.",intro:"Здесь удобнее не два треугольника, а один — ΔKBM. Докажем, что он равнобедренный.",st:[
+  {t:"∠BKM = 180° − ∠BKA",a:["смежные углы","вертикальные углы","углы при основании"],m:[{a:"BKM",n:2,c:"hk"}],h:"∠BKA и ∠BKM вместе дают развёрнутый угол."},
+  {t:"∠BMK = 180° − ∠BMC",a:["смежные углы","вертикальные углы","общий угол"],m:[{a:"BMK",n:2,c:"hk"}]},
+  {t:"∠BKM = ∠BMK",a:["они смежные с равными углами (∠BKA = ∠BMC)","вертикальные углы","общая сторона"]},
+  {t:"ΔKBM — равнобедренный",a:["в нём два угла равны (обратная теорема)","по 1-му признаку","у него есть основание KM"]},
+  {t:"BK = BM",a:["боковые стороны равнобедренного ΔKBM","по условию","вертикальные углы"],m:[{s:"BK",t:1,h:1,c:"hk"},{s:"BM",t:1,h:1,c:"hk"}]}],end:"Следовательно, BK = BM. Что и требовалось доказать."},
+ v4a:{f:F.v4a,tri:[["A","B","D"],["C","D","B"]],g:"AB = CD, ∠ABK = ∠CDM.",d:"AD = CB.",intro:"Рассмотрим ΔABD и ΔCDB. Сначала найдём равные углы внутри треугольников.",st:[
+  {t:"∠ABD = 180° − ∠ABK",a:["смежные углы","вертикальные углы","углы при основании"],m:[{a:"ABD",n:2,c:"hk"}],h:"Углы ABK и ABD вместе дают развёрнутый угол KBD."},
+  {t:"∠CDB = 180° − ∠CDM",a:["смежные углы","вертикальные углы","общий угол"],m:[{a:"CDB",n:2,c:"hk"}]},
+  {t:"∠ABD = ∠CDB",a:["они смежные с равными углами","вертикальные углы","по условию"]},
+  {t:"AB = CD, BD — общая",a:["по условию + общая сторона","вертикальные углы","середина отрезка"],m:[{s:"AB",t:1,h:1,c:"hk"},{s:"CD",t:1,h:1,c:"hk"},{s:"BD",t:2,h:1,c:"hk"}]},
+  {t:"ΔABD = ΔCDB",...crit("∠ABD лежит между AB и BD.")},
+  {t:"AD = CB",a:[CR,"по условию","вертикальные углы"],m:[{s:"AD",h:1,c:"hk"},{s:"CB",h:1,c:"hk"}]}],end:"Следовательно, AD = CB. Что и требовалось доказать."},
+ v4b:{f:F.v4b,tri:[["A","B","O"],["B","A","P"]],g:"ΔABC равнобедренный, AB — основание; P на AC, O на BC, AP = BO.",d:"AO = BP.",intro:"Рассмотрим ΔABO и ΔBAP.",st:[
+  {t:"AB — общая сторона",a:["она есть у обоих треугольников","по условию","боковые стороны"],m:[{s:"AB",t:2,h:1,c:"hk"}]},
+  {t:"∠A = ∠B",a:["углы при основании равнобедренного треугольника","вертикальные углы","смежные углы"],m:[{a:"PAB",c:"hk"},{a:"OBA",c:"hk"}]},
+  {t:"AP = BO",a:["по условию","общая сторона","P и O — середины"],m:[{s:"AP",t:1,h:1,c:"hk"},{s:"BO",t:1,h:1,c:"hk"}]},
+  {t:"ΔABO = ΔBAP",...crit("∠B лежит между BA и BO, ∠A — между AB и AP.")},
+  {t:"AO = BP",a:[CR,"по условию","медианы"],m:[{s:"AO",h:1,c:"hk"},{s:"BP",h:1,c:"hk"}]}],end:"Следовательно, AO = BP. Что и требовалось доказать."}
+};
+function mountProof(el,id){
+ const pr=PR[id];let i=0,peek=false;
+ const paint=()=>{
+  let m=[];for(let k=0;k<i;k++)m=m.concat(pr.st[k].m||[]);
+  const fin=i>=pr.st.length;
+  let h=`<div class="pf"><div class="pfig">${draw(pr.f,{fill:pr.tri,m})}</div><div class="psteps"><p class="give"><b>Дано:</b> ${pr.g}<br><b>Доказать:</b> ${pr.d}</p><p>${pr.intro}</p><ol>`;
+  for(let k=0;k<i;k++)h+=`<li class="ok">${pr.st[k].t} <span>— ${pr.st[k].a[0]}</span></li>`;
+  if(!fin){const s=pr.st[i];h+=`<li class="cur"><b>${s.t}</b><div class="q">Почему?</div><div class="opts">${shuf(s.a.map((x,j)=>[x,j])).map(([x,j])=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="fb r" aria-live="polite"></div></li>`}
+  h+=`</ol>${fin?`<p class="win">✓ ${pr.end}</p>`:''}<div class="row"><button class="ghost" data-act="all">Показать всё решение</button><button class="ghost" data-act="re">Заново</button></div></div></div>`;
+  el.innerHTML=h;
+  if(fin&&!peek&&!store.p.includes(id)){store.p.push(id);save();prog()}
+ };
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='all'){peek=true;i=pr.st.length;paint();return}
+  if(b.dataset.act==='re'){peek=false;i=0;paint();return}
+  if(b.dataset.j!==undefined){if(b.dataset.j==='0'){i++;paint()}else{b.classList.add('no');el.querySelector('.fb').textContent='Не то. '+(pr.st[i].h||'Посмотри на рисунок ещё раз.')}}};
+ paint();
+}
+
+/* task 1 */
+const T1=[
+ {x:"ABC",y:"PMK",from:0,txt:"Треугольники ABC и PMK равны. AB = 5 см, BC = 10 см, ∠C = 36°. Найдите соответствующие стороны и угол ΔPMK.",g:[["AB","5 см"],["BC","10 см"],["∠C","36°"]]},
+ {x:"BCD",y:"AKE",from:1,txt:"Треугольники BCD и AKE равны. AK = 20 см, ∠K = 54°, ∠E = 60°. Найдите соответствующие углы и сторону ΔBCD.",g:[["AK","20 см"],["∠K","54°"],["∠E","60°"]]},
+ {x:"MKA",y:"DOB",from:0,txt:"Треугольники MKA и DOB равны. KA = 74 см, MA = 12 см, ∠K = 76°. Найдите соответствующие стороны и угол ΔDOB.",g:[["KA","74 см"],["MA","12 см"],["∠K","76°"]]},
+ {x:"ABC",y:"MPO",from:0,txt:"Треугольники ABC и MPO равны. BC = 35 см, ∠A = 65°, ∠C = 102°. Найдите соответствующие углы и сторону ΔMPO.",g:[["BC","35 см"],["∠A","65°"],["∠C","102°"]]}
+];
+function mountT1(el,n){
+ const t=T1[n],src=t.from?t.y:t.x,dst=t.from?t.x:t.y;
+ el.innerHTML=`<p>${t.txt}</p><div class="corr">${[...t.x].map((c,i)=>`<span class="c${i}">${c}</span>`).join('')}${[...t.y].map((c,i)=>`<span class="c${i}">${c}</span>`).join('')}</div>`+
+  t.g.map(([e,v],i)=>`<div class="t1row"><span>${e} = ${v} ⇒</span><select data-i="${i}" aria-label="Соответствующий элемент для ${e}"><option value="">выбери…</option>${els(dst).map(x=>`<option>${x}</option>`).join('')}</select><span>= ${v}</span><span class="fb" id="r${n}${i}"></span></div>`).join('');
+ el.onchange=e=>{const s=e.target;if(s.tagName!=='SELECT')return;const i=+s.dataset.i,ok=same(s.value,mapEl(t.g[i][0],src,dst)),r=el.querySelector('#r'+n+i);r.className='fb '+(ok?'g':'r');r.textContent=s.value?(ok?'✓ верно':'✗ проверь порядок букв'):''};
+}
+
+const VT=$('#vt');VT.innerHTML=[1,2,3,4].map(n=>`<button role="tab" aria-selected="${n===1}" data-n="${n}">Вариант ${n}</button>`).join('');
+function showV(n){
+ VT.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.n==n));
+ const k=['','v1','v2','v3','v4'][n];
+ $('#vc').innerHTML=`<div class="card"><h3>Задание 1</h3><div id="vt1"></div></div><div class="card"><h3>Задание 2 — собери доказательство</h3><div id="vp2"></div></div><div class="card"><h3>Задание 3 — собери доказательство</h3><div id="vp3"></div></div>`;
+ mountT1($('#vt1'),n-1);mountProof($('#vp2'),k+'a');mountProof($('#vp3'),k+'b');
+}
+VT.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showV(+b.dataset.n)});
+showV(1);
+
+/* quiz */
+const QZ=[
+ {q:"ΔDEF = ΔKLM. DE = 7 см, EF = 9 см, ∠F = 40°. Найдите LM (в см).",n:9,e:"EF ↔ LM (2-я и 3-я буквы)."},
+ {q:"ΔDEF = ΔKLM, ∠F = 40°. Найдите ∠M (в градусах).",n:40,e:"F ↔ M (3-и буквы)."},
+ {q:"ΔABC = ΔXYZ. Какой угол равен ∠Y?",o:["∠B","∠A","∠C"],e:"Y стоит на втором месте, как B."},
+ {q:"Две стороны и угол между ними одного треугольника равны двум сторонам и углу между ними другого. Это…",o:["1-й признак","2-й признак","3-й признак"],e:"1-й признак."},
+ {q:"Сторона и два прилежащих к ней угла равны. Это…",o:["2-й признак","1-й признак","3-й признак"],e:"2-й признак."},
+ {q:"Две стороны и угол НЕ между ними равны. Можно утверждать, что треугольники равны?",o:["Нет, этого недостаточно","Да, по 1-му признаку","Да, по 3-му признаку"],e:"В 1-м признаке угол обязан лежать между сторонами."},
+ {q:"ΔMNK и ΔPRS: MN = PR, NK = RS, MK = PS. Что можно сказать?",o:["ΔMNK = ΔPRS по 3-му признаку","Ничего нельзя сказать","ΔMNK = ΔPRS по 1-му признаку"],e:"Три пары сторон — 3-й признак."},
+ {q:"Один из вертикальных углов равен 53°. Найдите другой (в градусах).",n:53,e:"Вертикальные углы равны."},
+ {q:"Один из смежных углов равен 115°. Найдите другой (в градусах).",n:65,e:"180° − 115° = 65°."},
+ {q:"В ΔABC стороны AB = BC. Какая сторона — основание?",o:["AC","AB","BC"],e:"Основание — сторона, не равная двум другим."},
+ {q:"ΔABC равнобедренный с основанием AC, ∠A = 68°. Найдите ∠C (в градусах).",n:68,e:"Углы при основании равны."},
+ {q:"BD — медиана к основанию AC равнобедренного ΔABC, AC = 14 см. Найдите AD (в см).",n:7,e:"Медиана делит основание пополам: 14 : 2 = 7."},
+ {q:"BD — медиана к основанию равнобедренного ΔABC, ∠ABD = 31°. Найдите ∠ABC (в градусах).",n:62,e:"Медиана — ещё и биссектриса: 31° · 2 = 62°."},
+ {q:"Отрезки AB и CD пересекаются в точке O, которая — середина каждого. Какие треугольники равны по 1-му признаку?",o:["ΔAOC и ΔBOD","ΔAOC и ΔAOD","ΔABC и ΔABD"],e:"AO = OB, CO = OD и вертикальные углы AOC и BOD."}
+];
+let qs={};
+function quiz(){
+ qs={};
+ $('#quiz').innerHTML=QZ.map((x,i)=>`<div class="qq" data-i="${i}"><p><b>${i+1}.</b> ${x.q}</p>${x.o?`<div class="opts">${shuf(x.o.map((t,j)=>[t,j])).map(([t,j])=>`<button data-j="${j}">${t}</button>`).join('')}</div>`:`<div class="row"><input class="num" type="number" inputmode="decimal" aria-label="Ответ на вопрос ${i+1}"><button data-chk="1">Проверить</button></div>`}<div class="fb" aria-live="polite"></div></div>`).join('');
+ score();
+}
+function score(){const ok=Object.values(qs).filter(v=>v===true).length;$('#sc').textContent='Верно: '+ok+' из 14';
+ if(Object.keys(qs).length===14&&(store.best==null||ok>store.best)){store.best=ok;save();prog()}}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.qq'),i=+box.dataset.i,x=QZ[i],fb=box.querySelector('.fb');let ok;
+ if(b.dataset.j!==undefined)ok=b.dataset.j==='0';
+ else{const v=parseFloat(box.querySelector('input').value.replace(',','.'));if(isNaN(v))return;ok=v===x.n}
+ if(!(i in qs))qs[i]=ok;
+ if(b.dataset.j!==undefined)b.classList.add(ok?'yes':'no');
+ fb.className='fb '+(ok?'g':'r');fb.textContent=(ok?'✓ Верно. ':'✗ Неверно. ')+(ok?x.e:'Подсказка: '+x.e);
+ score();});
+$('#quiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.nextElementSibling.click()});
+$('#qr').addEventListener('click',quiz);
+quiz();prog();
+}
+</script>
+</body>
+</html>
