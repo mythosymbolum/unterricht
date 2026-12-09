@@ -96,6 +96,14 @@
     "icon": "kelch"
   },
   {
+    "path": "gams/kl6-maria/",
+    "schule": "GAMS",
+    "klasse": "6",
+    "titel": "Maria sagt Ja",
+    "untertitel": "Verkündigung, Magnificat und Weihnachten bei Lukas",
+    "icon": "osterkerze"
+  },
+  {
     "path": "gams/kl8-wortgottesdienst/",
     "schule": "GAMS",
     "klasse": "8",
