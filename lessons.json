@@ -112,6 +112,14 @@
     "icon": "ambo"
   },
   {
+    "path": "gams/kl8-weihnachten-oekumene/",
+    "schule": "GAMS",
+    "klasse": "8",
+    "titel": "Viele Bräuche – ein Glaube",
+    "untertitel": "Weihnachten in Polen und Griechenland, Kirchengeschichte und Ökumene",
+    "icon": "kirchturm"
+  },
+  {
     "path": "gams/kl10-religionskritik/",
     "schule": "GAMS",
     "klasse": "10",
