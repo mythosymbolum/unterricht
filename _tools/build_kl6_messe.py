@@ -113,7 +113,7 @@ def sheets(outdir):
         f"<tr><td>{a}</td><td><b>{b}</b></td><td>{c}</td><td>{d_}</td><td>{e}</td></tr>" for a, b, c, d_, e in rows) + "</table>"
     vp = S.page("Verlaufsplan · Do 10.12.2026 · 7./8. Stunde (2. Hälfte, 45 Min.)", "Die heilige Messe – Wort und Mahl",
         '<p class="small"><b>Einordnung:</b> Sequenz 2 (LB 4) „Kirchenjahr, Advent und katholischer Gottesdienst“. Laut Jahresplanung 10.12.: Messe I (Eröffnung/Wortgottesdienst) + Messe II (Eucharistie/Sendung). '
-        'Erste Hälfte: Großprobe. Darum beide Bausteine <b>kompakt in 45 Min.</b>; Ritual zu Beginn entfällt (war vor der Probe). „Maria sagt Ja“ (Lk 1) bleibt offen.</p>'
+        'Erste Hälfte: Großprobe. Darum beide Bausteine <b>kompakt in 45 Min.</b>; Ritual zu Beginn entfällt (war vor der Probe). „Maria sagt Ja“ (Lk 1) rückt auf den 17.12. (mit Weihnachten nach Lukas).</p>'
         '<p class="small"><b>Ziel / KE:</b> Die Schülerinnen und Schüler ordnen die vier Teile der Messe, unterscheiden Wortgottesdienst (Ambo) und Eucharistiefeier (Altar) '
         'und erklären mit Lk 22,19, warum Christen Messe feiern (LB 4 / KE 4: Eucharistie als Zeichen der Gegenwart Christi kennenlernen).</p>' + tbl +
         '<h3>Theologische Hinweise</h3><ul class="small" style="margin:0 0 2mm;padding-left:5mm">'

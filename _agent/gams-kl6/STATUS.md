@@ -11,14 +11,13 @@ Jahresplanung агент НЕ меняет (только после «да» у�
 
 ## Открытые вопросы (решает учитель)
 
-- «Maria sagt Ja: Verkündigung und Magnificat» (Lk 1) НЕ пройдена. Куда ставить — не решено (17.12? после каникул?).
-- 10.12.: 1-я половина Großprobe (готова, не публиковать). 2-я половина 45 мин: по плану Messe I/II в сокращённом виде, содержание не утверждено.
+- 10.12.: 1-я половина Großprobe (не публиковать). 2-я половина 45 мин: Messe I/II компактно (`gams/kl6-messe/`) — утверждено учителем 09.12.
 - Notenschlüssel в Probe 10.12 временный → заменить на официальный (см. PROJEKT.md, раздел 6). Probe не публикуется, агент её не трогает.
 
 ## Ближайшие четверги
 
 - 10.12.2026 — Großprobe 45 + урок 45 (Messe, сокращённо)
-- 17.12.2026 — Adventsgottesdienst 10:00; урок: Rückblick 10–15 мин → Weihnachten: Gott wird Mensch (Mt/Lk), Wahr-falsch-Spiel, Klassenabschluss
+- 17.12.2026 — Adventsgottesdienst 10:00; урок: Rückblick 10–15 мин → «Maria sagt Ja» (Lk 1) + Weihnachten одной линией по Луке; сравнение Mt/Lk сокращённо; Wahr-falsch-Spiel, Klassenabschluss (решение учителя 09.12.)
 - 24.12.–08.01. Weihnachtsferien
 - 14.01.2027 — Sequenz 3 Josef: Eigenständig werden / Hoffnung
 - 21.01. Josefs Träume / Verkauft · 28.01. Josef in Ägypten · 04.02. Wiedersehen und Versöhnung
