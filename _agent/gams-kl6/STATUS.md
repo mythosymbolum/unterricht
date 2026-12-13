@@ -8,15 +8,14 @@ Jahresplanung агент НЕ меняет (только после «да» у�
 - Kirchenjahr + liturgische Farben → `gams/kl6-kirchenjahr/`
 - Kirche als Gebäude + Gemeinschaft/Dienste → `gams/kl6-kirche/`
 - 03.12. Advent „Gott kommt an" → `gams/kl6-advent/`
+- 10.12. Großprobe geschrieben (1. Hälfte; nicht veröffentlicht) + „Die heilige Messe“ (Messe I/II kompakt) → `gams/kl6-messe/`
 
 ## Открытые вопросы (решает учитель)
 
-- 10.12.: 1-я половина Großprobe (не публиковать). 2-я половина 45 мин: Messe I/II компактно (`gams/kl6-messe/`) — утверждено учителем 09.12.
 - Notenschlüssel в Probe 10.12 временный → заменить на официальный (см. PROJEKT.md, раздел 6). Probe не публикуется, агент её не трогает.
 
 ## Ближайшие четверги
 
-- 10.12.2026 — Großprobe 45 + урок 45 (Messe, сокращённо)
 - 17.12.2026 — Adventsgottesdienst 10:00; урок: Rückblick 10–15 мин → «Maria sagt Ja» (Lk 1) + Weihnachten одной линией по Луке; сравнение Mt/Lk сокращённо; Wahr-falsch-Spiel, Klassenabschluss (решение учителя 09.12.)
 - 24.12.–08.01. Weihnachtsferien
 - 14.01.2027 — Sequenz 3 Josef: Eigenständig werden / Hoffnung
@@ -28,3 +27,4 @@ Jahresplanung агент НЕ меняет (только после «да» у�
 (агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
 - 07.12.2026 · Kl. 6 · Do 10.12. (45 Min. nach Großprobe): „Die heilige Messe“ (Messe I+II kompakt), Präsentation 10 Folien, AB 1–2, Lösung, Verlaufsplan, QR · https://mythosymbolum.github.io/unterricht/gams/kl6-messe/ · offen: Platz für „Maria sagt Ja“ (Varianten im Bericht), Notenschlüssel der Probe (agent fasst Probe nicht an)
 - 09.12.2026 · Kl. 6 · Do 17.12. (Doppelstunde): „Maria sagt Ja“ (Rückblick Gottesdienst, Lk 1, Magnificat, Lk 2, Krippenbild, Wahr-falsch-Spiel, Klassenabschluss), 15 Folien, AB 1–3, Lösung, Verlaufsplan, QR · https://mythosymbolum.github.io/unterricht/gams/kl6-maria/ · erstellt im Chat auf Wunsch des Lehrers
+- 13.12.2026 · Abendabgleich: Do 10.12. laut Lehrkraft gehalten – Großprobe + Heilige Messe → „Пройдено“ übertragen
