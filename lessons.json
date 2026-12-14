@@ -142,5 +142,13 @@
     "titel": "Zwei Heilige im Advent",
     "untertitel": "Die heilige Barbara und der heilige Nikolaus",
     "icon": "glocke"
+  },
+  {
+    "path": "gams/kl10-theodizee/",
+    "schule": "GAMS",
+    "klasse": "10",
+    "titel": "Warum lässt Gott das zu?",
+    "untertitel": "Theodizee: Ijob, Klage und Hoffnung",
+    "icon": "ewigeslicht"
   }
 ]
