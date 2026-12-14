@@ -126,5 +126,13 @@
     "titel": "Ist Religion nur Menschenwerk?",
     "untertitel": "Religionskritik: Feuerbach, Marx, Freud – und was der Glaube antwortet",
     "icon": "kreuz"
+  },
+  {
+    "path": "gams/kl8-eucharistie/",
+    "schule": "GAMS",
+    "klasse": "8",
+    "titel": "Brot für das Leben",
+    "untertitel": "Eucharistiefeier und Sendung",
+    "icon": "kelch"
   }
 ]
