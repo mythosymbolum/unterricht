@@ -39,3 +39,4 @@ Jahresplanung агент НЕ меняет. STATUS.md агент дополня�
 (агент добавляет строку после каждого запуска: дата · что сделал · ссылка · что осталось открытым)
 - 07.12.2026 · Kl. 10 · Do 10.12.: Religionskritik (Variante A, Basis Doc „KR10 · 26.11.2026 · Religionskritik“, vereinfacht), Lernweg 14 Folien mit Schleusen + Abgabe (Text/QR, #lk), M1, AB 1–3, Lösung, Mindmap leer/Lösung, Verlaufsplan, QR · https://mythosymbolum.github.io/unterricht/gams/kl10-religionskritik/ · offen: Theodizee verschoben – Entscheidung Lehrkraft (Varianten im Bericht)
 - 13.12.2026 · Abendabgleich: Do 10.12. laut Lehrkraft gehalten – Religionskritik → „Пройдено“ übertragen; Theodizee weiter offen
+- 14.12.2026 · Kl. 10 · Do 17.12.: Adventsgottesdienst statt Unterricht – nur Resonanzkarte (PDF, unbenotet, nicht veröffentlicht) · kein Link · offen: Theodizee weiter ohne Termin (Varianten im Bericht)
