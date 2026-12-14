@@ -134,5 +134,13 @@
     "titel": "Brot für das Leben",
     "untertitel": "Eucharistiefeier und Sendung",
     "icon": "kelch"
+  },
+  {
+    "path": "wegs/kl4-barbara-nikolaus/",
+    "schule": "WEGS",
+    "klasse": "4",
+    "titel": "Zwei Heilige im Advent",
+    "untertitel": "Die heilige Barbara und der heilige Nikolaus",
+    "icon": "glocke"
   }
 ]
