@@ -150,5 +150,13 @@
     "titel": "Warum lässt Gott das zu?",
     "untertitel": "Theodizee: Ijob, Klage und Hoffnung",
     "icon": "ewigeslicht"
+  },
+  {
+    "path": "wegs/kl34-weihnachtsfiguren/",
+    "schule": "WEGS",
+    "klasse": "3/4",
+    "titel": "Biblische Figuren von Weihnachten",
+    "untertitel": "Zacharias, Maria, Johannes – von Jesaja bis zur Krippe",
+    "icon": "glocke"
   }
 ]
