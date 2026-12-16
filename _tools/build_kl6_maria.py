@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE);
 import kit as K
 from kit import A, RED, GOLD, BLUE, GREEN, VIOLET, WOOD
 from build_advent34 import fig, star
+from kl6_ikone_b64 import IKONE, KRIPPE  # Bilder aus wegs/kl34-weihnachtsfiguren
 
 SLUG = "kl6-maria"; OUT = os.path.join(ROOT, "gams", SLUG)
 ico = A.ico
@@ -30,6 +31,8 @@ WF = [("Der Engel bei Maria heißt Gabriel.", "w"), ("Maria sagt Nein zum Engel.
       ("Ochs und Esel stehen bei Lukas in der Bibel.", "f"), ("Die Hirten kommen als Erste zum Kind.", "w"),
       ("Die Sterndeuter kommen bei Lukas vor.", "f"), ("An Weihnachten ist die liturgische Farbe Weiß.", "w"),
       ("Im Advent ist die liturgische Farbe Grün.", "f"), ("„Eucharistie“ heißt Danksagung.", "w"), ("In der Messe wird am Altar aus der Bibel gelesen.", "f")]
+IKONE_ITEMS = [("Maria liegt", "I"), ("goldener Hintergrund", "I"), ("Höhle", "I"), ("Krippe aus Stein", "I"), ("Engel", "I"), ("Stern", "B"),
+               ("Josef", "B"), ("Ochs und Esel", "B"), ("Hirten mit Schafen", "K"), ("Stall aus Holz", "K"), ("Maria kniet", "K"), ("Palmen", "K")]
 CLOZE = ("Gott schickt den Engel {Gabriel} in das Dorf {Nazaret}. Der Engel sagt: „{Fürchte} dich nicht, Maria!“ "
          "Du wirst einen Sohn bekommen. Du sollst ihm den Namen {Jesus} geben. Maria fragt: „Wie soll das geschehen?“ "
          "Der Engel sagt: „Für Gott ist nichts {unmöglich}.“ Maria antwortet: „Siehe, ich bin die {Magd} des Herrn.“")
@@ -61,7 +64,7 @@ def hirten_scene(uid="hs"):
 
 def deck():
     d = K.LDeck(SLUG, "Maria sagt Ja", "Maria sagt Ja · Religion Kl. 6", solve_resets=False,
-                total_text="Weniger als 4 richtig? Schau dir Folie 3, 7 und 9 noch einmal an.")
+                total_text="Weniger als 4 richtig? Schau dir Folie 3, 6 und 8 noch einmal an.")
     d.add("Maria sagt Ja", d.titel("Religion · Klasse 6 · 17. Dezember", "Maria<br>sagt Ja", "Von Nazaret bis Betlehem – Weihnachten bei Lukas", A.scene("maria")))
 
     d.add("Rückblick: Unser Adventsgottesdienst", A.two(d.picks(
@@ -117,6 +120,14 @@ def deck():
         (ico("engel", "k3"), "Die Engel", "Gottes Boten", "Sie bringen die Botschaft: <b>Fürchtet euch nicht!</b> Heute ist der Retter geboren."),
         (ico("betlehem", "k4"), "Ochs und Esel", "im Stall?", "Sie stehen <b>nicht</b> in der Weihnachtsgeschichte. Sie kommen aus einem Prophetenwort (Jesaja 1,3) und gehören seit langer Zeit zur Krippe.")],
         "Tippe auf jede Karte. Was erzählt das Krippenbild?").replace("flipgrid three", "flipgrid four"))
+
+    imgs = ('<div style="display:flex;flex-direction:column;gap:8px;align-items:center">'
+            f'<figure style="margin:0;text-align:center"><img src="data:image/jpeg;base64,{IKONE}" alt="Ikone der Geburt Christi" style="height:330px;border:3px solid #2d2a26;border-radius:6px;display:block"><figcaption class="hint" style="font-size:15px">Ikone der Geburt Christi</figcaption></figure>'
+            f'<figure style="margin:0;text-align:center"><img src="data:image/jpeg;base64,{KRIPPE}" alt="Krippe" style="width:300px;border:3px solid #2d2a26;border-radius:8px;display:block"><figcaption class="hint" style="font-size:15px">unsere Krippe</figcaption></figure>'
+            '<p class="lead" style="font-size:19px;margin:4px 0 0;text-align:center">Schau genau hin! Wo siehst du das?<br>Ziehe jede Karte in das richtige Feld.</p></div>')
+    d.add("Ikone oder unsere Krippe – oder beide?", A.two(imgs,
+          d.zones("ik", [("I", "Ikone", "orthodox", GOLD), ("B", "beide", "", GREEN), ("K", "Krippe", "bei uns", BLUE)], IKONE_ITEMS, "three",
+                  "<b>Gut beobachtet!</b> Ikone: <b>Höhle</b> = dunkle Welt, in die Gottes Licht kommt. <b>Krippe aus Stein</b> = wie ein Grab (Ostern). <b>Gold</b> = Gottes Himmel."), "1.25"))
 
     d.add("Gut zu wissen: Maria in den Kirchen", d.flips([
         (K.obj("kerze", "mk") if False else ico("kerze", "mk"), "katholisch", "Mutter Gottes", "Katholiken beten das <b>Ave Maria</b>. Es beginnt mit dem Gruß des Engels. Viele Kirchen haben einen <b>Marienaltar</b>."),
@@ -200,19 +211,24 @@ def sheets(outdir):
         "<p><b>Aufgabe 3:</b> Worte · Herzen</p>"
         "<h2>AB 3 / Wahr-falsch-Spiel</h2><p>" + " · ".join(f"{i+1}. <b>{'w' if a == 'w' else 'f'}</b>" for i, (t, a) in enumerate(WF)) + "</p>"
         "<p class='small'>Korrekturen: Maria sagt Ja. Ochs und Esel stammen aus Jes 1,3, nicht aus Lk 2. Sterndeuter: nur bei Matthäus. Advent: Violett. Lesung: am Ambo.</p>"
-        '<h2>Hefteintrag (Folie 13)</h2><div class="merke"><b>Maria sagt Ja:</b> Engel Gabriel in Nazaret – Maria erschrickt und fragt – sie vertraut Gott – ihr Lied: Magnificat. '
+        "",
+        ico("lilie", "l1"), name=False, foot="Klasse 6 · Lösungen")
+
+    los2 = S.page("Lösungsblatt · nur für die Lehrkraft", "Maria sagt Ja – Lösungen (Folien)",
+        "<h2>Folie 11 · Ikone oder Krippe</h2><p>Ikone: Maria liegt, goldener Hintergrund, Höhle, Krippe aus Stein, Engel · beide: Stern, Josef, Ochs und Esel · Krippe: Hirten mit Schafen, Stall aus Holz, Maria kniet, Palmen. "
+        "Deutung: Höhle = dunkle Welt, in die Gottes Licht kommt; Krippe aus Stein und Windeln erinnern an Grab und Grabtücher (Ostern); Gold = Gottes Himmel; Maria liegt = Jesus wird wirklich als Mensch geboren; Josef sitzt nachdenklich am Rand.</p>"
+        '<h2>Hefteintrag (Folie 14)</h2><div class="merke"><b>Maria sagt Ja:</b> Engel Gabriel in Nazaret – Maria erschrickt und fragt – sie vertraut Gott – ihr Lied: Magnificat. '
         '<b>Weihnachten bei Lukas:</b> Geburt in Betlehem – Krippe – Engel bei den Hirten – Maria bewahrt alles im Herzen. '
         '<br>Weihnachten heißt: Gott wird Mensch.</div>'
         '<p class="small" style="margin-top:3mm">Bibelzitate nach der Einheitsübersetzung 2016 (geprüft auf bibleserver.com): Lk 1,28.30.37.38.42.46.52.53; Lk 2,7.11.19.</p>',
-        ico("lilie", "l1"), name=False, foot="Klasse 6 · Lösungen")
-
+        ico("lilie", "l2"), name=False, foot="Klasse 6 · Lösungen")
     rows = [("5'", "Ankommen, Anfangsritual", "Kreuzzeichen und Vaterunser (freiwillig).", "Plenum", "–"),
             ("10'", "Rückblick Adventsgottesdienst", "Folie 2: Was ist dir aufgefallen? (freiwillig, ohne Bewertung). Zwei Fragen: Violett, „Lob sei dir, Christus“ (Brücke zur Messe vom 10.12.).", "EA am iPad, Plenum", "F. 1–2"),
             ("25'", "Baustein 1: Maria sagt Ja (Lk 1,26–38)", "Folie 3 lesen (EA oder Lehrkraft liest vor). Folie 4 Lückentext. Folie 5 Flip-Karten „Wer war Maria?“. AB 1, Aufg. 1–2; Aufg. 3 freiwillig.", "EA / PA", "F. 3–5, AB 1"),
             ("5'", "Mikropause", "Aufstehen, Fenster auf, Wasser trinken.", "–", "–"),
             ("25'", "Baustein 2: Magnificat und Geburt (Lk 1,39–56; 2,1–20)", "Folie 6: Besuch bei Elisabet, Magnificat. Folie 7 Zuordnung. Folie 8 lesen, Folie 9 Reihenfolge. AB 2. Folie 10 Krippenbild deuten (gemeinsam, evtl. mit echter Krippe).", "EA / PA, Plenum", "F. 6–10, AB 2"),
-            ("15'", "Sicherung", "Folie 11 Konfessionen (kurz). Folie 12 Wahr-falsch-Spiel (Weihnachten und Messe), Papierversion AB 3. Folie 13 Hefteintrag. Folie 14 Exit-Quiz.", "EA / Plenum", "F. 11–14, AB 3"),
-            ("5'", "Klassenabschluss, Schlussritual", "Folie 15: Weihnachtswunsch (freiwillig, mündlich). Benedicamus Domino – Deo gratias. Frohe Weihnachten!", "Plenum", "F. 15")]
+            ("15'", "Sicherung", "Folie 12 Konfessionen (kurz). Folie 13 Wahr-falsch-Spiel (Weihnachten und Messe), Papierversion AB 3. Folie 14 Hefteintrag. Folie 15 Exit-Quiz.", "EA / Plenum", "F. 12–15, AB 3"),
+            ("5'", "Klassenabschluss, Schlussritual", "Folie 16: Weihnachtswunsch (freiwillig, mündlich). Benedicamus Domino – Deo gratias. Frohe Weihnachten!", "Plenum", "F. 16")]
     tbl = '<table class="t vp"><tr><th>Zeit</th><th>Phase</th><th>Inhalt / Impuls</th><th>Sozialform</th><th>Material</th></tr>' + "".join(
         f"<tr><td>{a}</td><td><b>{b}</b></td><td>{c}</td><td>{d_}</td><td>{e}</td></tr>" for a, b, c, d_, e in rows) + "</table>"
     vp = S.page("Verlaufsplan · Do 17.12.2026 · 7./8. Stunde (Doppelstunde)", "Maria sagt Ja – Weihnachten bei Lukas",
@@ -228,14 +244,14 @@ def sheets(outdir):
         '<li>Jungfrauengeburt nicht vertiefen; bei Nachfragen kurz: Lukas will sagen, Jesus kommt ganz von Gott.</li></ul>'
         '<h3>Didaktische Hinweise</h3><ul class="small" style="margin:0;padding-left:5mm">'
         '<li>Viele kennen Tag 14–17 aus dem Adventstagebuch (Maria, Elisabet, Magnificat): Vorwissen kurz abrufen, nicht wiederholen.</li>'
-        '<li>Bei Zeitnot: Folie 11 weglassen, AB 3 als freiwillige Ferienaufgabe. Persönliche Äußerungen bleiben freiwillig und unbewertet. Abschluss vor den Ferien ruhig, ggf. mit Kerze.</li>'
+        '<li>Bei Zeitnot: Folie 12 weglassen, AB 3 als freiwillige Ferienaufgabe. Persönliche Äußerungen bleiben freiwillig und unbewertet. Abschluss vor den Ferien ruhig, ggf. mit Kerze.</li>'
         '</ul>',
         ico("krippe", "vp1"), name=False, foot="Klasse 6 · Verlaufsplan")
 
     os.makedirs(outdir, exist_ok=True)
     out = {}
     for fn, pages in [("AB1_Maria_sagt_Ja", [ab1]), ("AB2_Magnificat_Geburt", [ab2]), ("AB3_Wahr_oder_falsch", [ab3]),
-                      ("Loesung_Maria_Kl6", [los]), ("Verlaufsplan_Maria_Kl6_17-12", [vp])]:
+                      ("Loesung_Maria_Kl6", [los, los2]), ("Verlaufsplan_Maria_Kl6_17-12", [vp])]:
         p = os.path.join(outdir, fn + ".pdf"); K.pdf(K.doc(pages, fn), p); out[fn] = p
     return out
 
