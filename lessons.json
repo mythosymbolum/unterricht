@@ -158,5 +158,13 @@
     "titel": "Biblische Figuren von Weihnachten",
     "untertitel": "Zacharias, Maria, Johannes – von Jesaja bis zur Krippe",
     "icon": "glocke"
+  },
+  {
+    "path": "gams/kl10-advent-freiarbeit/",
+    "schule": "GAMS",
+    "klasse": "10",
+    "titel": "Licht im Dunkeln – Advent-Freiarbeit",
+    "untertitel": "Bibel oder Tradition, Licht-Worte, Menschwerdung, Advent-Begriffe",
+    "icon": "osterkerze"
   }
 ]

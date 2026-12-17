@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Advent-Freiarbeit · Klasse 10</title>
+<style>
+:root{--ink:#3b2a1e;--paper:#fbf4e6;--card:#fffaf0;--violet:#6b3f8f;--gold:#e0a526;--rose:#d9779b;--ok:#3f8f4f;--bad:#c2463a;--line:#3b2a1e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2d2138;overflow:hidden;font-family:"Chalkboard SE","Comic Neue","Segoe Print","Trebuchet MS",sans-serif;color:var(--ink)}
+#wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1200px;height:800px;background:var(--paper);position:relative;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.4);transform-origin:center center;overflow:hidden;
+ background-image:radial-gradient(rgba(59,42,30,.05) 1px,transparent 1px);background-size:18px 18px}
+.slide{position:absolute;inset:0;padding:28px 56px 90px;display:none}
+.slide.on{display:block}
+h1{font-size:44px;margin:0 0 6px;color:var(--violet)}
+h2{font-size:34px;margin:0 0 4px;color:var(--violet)}
+.sub{font-size:20px;margin:0 0 18px;opacity:.85}
+.tag{display:inline-block;background:var(--gold);color:#2b1d10;font-weight:bold;padding:4px 14px;border:2.5px solid var(--line);border-radius:10px;transform:rotate(-2deg);font-size:18px;margin-bottom:10px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:4px 4px 0 rgba(59,42,30,.25)}
+.btn{font-family:inherit;font-size:20px;padding:10px 20px;border:3px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;box-shadow:3px 3px 0 rgba(59,42,30,.3);color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(59,42,30,.3)}
+.btn.main{background:var(--violet);color:#fff}
+.btn.sel{background:var(--gold)}
+.btn.ok{background:#cfe9d2;border-color:var(--ok)}
+.btn.bad{background:#f5d0cb;border-color:var(--bad)}
+#nav{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-top:3px dashed rgba(59,42,30,.3)}
+#dots{display:flex;gap:10px}
+#dots span{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);background:#fff}
+#dots span.on{background:var(--violet)}
+#score{font-size:22px;font-weight:bold}
+.row{display:flex;gap:16px;align-items:center}
+.stmt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 12px;margin:4px 0;font-size:18px}
+.stmt .t{flex:1}
+.stmt .btn{font-size:17px;padding:6px 12px}
+.fb{font-size:14px;margin-top:0;color:#5a4636;display:none}
+.fb.show{display:block}
+.mc{margin:8px 0;padding:10px 16px}
+.mc .q{font-size:21px;font-weight:bold;margin-bottom:6px}
+.mc .opts{display:flex;flex-wrap:wrap;gap:8px}
+.mc .opts .btn{font-size:17px;padding:7px 12px;text-align:left}
+.verse{font-size:21px;line-height:1.35;padding:10px 16px;margin:8px 0;cursor:pointer}
+.verse small{display:block;font-size:16px;opacity:.75;margin-top:3px}
+.verse.sel,.target.sel{outline:5px solid var(--gold)}
+.target{min-height:62px;padding:10px 14px;margin:8px 0;font-size:19px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.target .slot{min-width:110px;border:2.5px dashed var(--line);border-radius:10px;padding:6px 8px;text-align:center;font-weight:bold;background:#fff}
+.target.ok .slot{background:#cfe9d2}
+.target.bad .slot{background:#f5d0cb}
+.hint{font-size:17px;opacity:.8}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+textarea{width:100%;font-family:inherit;font-size:19px;border:3px solid var(--line);border-radius:12px;padding:10px;background:#fff;resize:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.big{font-size:64px;color:var(--violet);font-weight:bold}
+.note{font-size:16px;opacity:.8}
+.stationlist div{font-size:22px;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 0 Start -->
+<section class="slide on" data-pts="0">
+ <div class="row" style="align-items:flex-start;gap:30px">
+  <div style="flex:1">
+   <span class="tag">Freiarbeit · ca. 30 Minuten</span>
+   <h1>Licht im Dunkeln</h1>
+   <p class="sub">Advent und Weihnachten – was steckt wirklich dahinter?</p>
+   <div class="box stationlist">
+    <div><b>Station 1</b> · Bibel oder Tradition? <span class="hint">(ca. 8 Min.)</span></div>
+    <div><b>Station 2</b> · Licht-Worte der Bibel <span class="hint">(ca. 6 Min.)</span></div>
+    <div><b>Station 3</b> · Gott wird Mensch <span class="hint">(ca. 8 Min.)</span></div>
+    <div><b>Station 4</b> · Advent-Begriffe <span class="hint">(ca. 5 Min.)</span></div>
+    <div><b>Zum Schluss</b> · Deine Meinung (freiwillig)</div>
+   </div>
+   <p style="font-size:19px;margin-top:16px">Arbeite allein oder zu zweit. Du sammelst Punkte.<br>Am Ende zeigst du deinen <b>Ergebnis-Bildschirm</b> der Lehrkraft.</p>
+  </div>
+  <svg width="300" height="420" viewBox="0 0 300 420" aria-hidden="true">
+   <g fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="150" cy="380" rx="130" ry="26" fill="#7fae6a"/>
+    <rect x="70" y="220" width="40" height="150" rx="6" fill="#8a5aab"/>
+    <rect x="130" y="200" width="40" height="170" rx="6" fill="#8a5aab"/>
+    <rect x="190" y="240" width="40" height="130" rx="6" fill="#e7a0bd"/>
+    <path d="M90 220v-14M150 200v-14M210 240v-14"/>
+    <path d="M90 170c-14 14-10 30 0 34 10-4 14-20 0-34z" fill="#f4c542"/>
+    <path d="M150 150c-14 14-10 30 0 34 10-4 14-20 0-34z" fill="#f4c542"/>
+    <path d="M210 190c-14 14-10 30 0 34 10-4 14-20 0-34z" fill="#f4c542"/>
+    <path d="M150 40l10 24 26 2-20 16 7 25-23-14-23 14 7-25-20-16 26-2z" fill="#f4c542"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<!-- 1 Bibel oder Tradition -->
+<section class="slide" id="s1">
+ <span class="tag">Station 1</span>
+ <div class="row" style="justify-content:space-between"><h2>Steht das in der Bibel – oder ist es Tradition?</h2></div>
+ <div class="row" style="justify-content:space-between"><p class="hint" style="margin:0">Tippe bei jeder Aussage auf <b>Bibel</b> oder <b>Tradition</b>. Dann „Prüfen“. Quellen: Lk 2 und Mt 2.</p><div class="row" style="gap:10px"><span id="btres" style="font-size:18px"></span><button class="btn main" onclick="checkBT()">Prüfen</button><button class="btn" onclick="resetBT()">Neu</button></div></div>
+ <div id="bt"></div>
+</section>
+
+<!-- 2 Licht-Worte -->
+<section class="slide" id="s2">
+ <span class="tag">Station 2</span>
+ <h2>Licht-Worte der Bibel</h2>
+ <p class="hint" style="margin:0 0 6px">Tippe links auf einen Bibelvers, dann rechts auf die passende Bedeutung.</p>
+ <div class="cols">
+  <div id="verses"></div>
+  <div id="targets"></div>
+ </div>
+ <div class="row" style="margin-top:8px"><button class="btn main" onclick="checkLV()">Prüfen</button><button class="btn" onclick="resetLV()">Neu</button><span id="lvres" style="font-size:20px"></span></div>
+</section>
+
+<!-- 3 Gott wird Mensch -->
+<section class="slide" id="s3">
+ <span class="tag">Station 3</span>
+ <h2>Gott wird Mensch</h2>
+ <div class="box" style="font-size:20px;padding:10px 16px;margin-bottom:6px">„Und das Wort ist Fleisch geworden und hat unter uns gewohnt.“ <small style="opacity:.75">(Joh 1,14)</small> – Christen glauben: In Jesus ist Gott selbst ein Mensch geworden. Das nennt man <b>Menschwerdung</b> (Fachbegriff: <b>Inkarnation</b>).</div>
+ <div id="mc"></div>
+ <div class="row" style="margin-top:6px"><button class="btn main" onclick="checkMC()">Prüfen</button><button class="btn" onclick="resetMC()">Neu</button><span id="mcres" style="font-size:20px"></span></div>
+</section>
+
+<!-- 4 Begriffe -->
+<section class="slide" id="s4">
+ <span class="tag">Station 4</span>
+ <h2>Advent-Begriffe</h2>
+ <p class="hint" style="margin:0 0 6px">Tippe links auf einen Begriff, dann rechts auf die passende Erklärung.</p>
+ <div class="cols" style="grid-template-columns:0.6fr 1.4fr">
+  <div id="terms"></div>
+  <div id="defs"></div>
+ </div>
+ <div class="row" style="margin-top:8px"><button class="btn main" onclick="checkTD()">Prüfen</button><button class="btn" onclick="resetTD()">Neu</button><span id="tdres" style="font-size:20px"></span></div>
+</section>
+
+<!-- 5 Resonanz -->
+<section class="slide" id="s5">
+ <span class="tag">Zum Schluss · freiwillig · keine Note</span>
+ <h2>Und du?</h2>
+ <div class="box" style="margin-bottom:12px">
+  <div style="font-size:21px;font-weight:bold">1. Was ist dir vom Gottesdienst heute am ehesten im Kopf geblieben?</div>
+  <div class="chips" id="gd"></div>
+ </div>
+ <div class="box">
+  <div style="font-size:21px;font-weight:bold">2. Wo braucht unsere Welt gerade „Licht“? Ein Satz reicht.</div>
+  <div class="chips" id="starter"></div>
+  <textarea id="txt" rows="3" placeholder="Hier schreiben … (freiwillig)"></textarea>
+  <p class="note">Hier gibt es kein Richtig oder Falsch. Du musst nichts Persönliches schreiben.</p>
+ </div>
+</section>
+
+<!-- 6 Ergebnis -->
+<section class="slide" id="s6">
+ <span class="tag">Ergebnis</span>
+ <h2>Zeig diesen Bildschirm deiner Lehrkraft</h2>
+ <div class="row" style="gap:40px;margin-top:20px;align-items:flex-start">
+  <div class="box" style="min-width:330px;text-align:center">
+   <div style="font-size:22px">Deine Punkte</div>
+   <div class="big" id="total">0</div>
+   <div style="font-size:20px">von <span id="max">0</span></div>
+  </div>
+  <div class="box" style="flex:1;font-size:20px" id="summary"></div>
+ </div>
+ <div class="box" style="margin-top:20px;font-size:20px"><b>Merksatz:</b> Advent heißt Ankunft. Christen glauben: In Jesus kommt Gott als Mensch in die Welt – als Licht, gerade dort, wo es dunkel ist. Das ist keine Erklärung für alles Leid, aber eine Hoffnung: Gott ist nicht fern, sondern „Gott mit uns“ (Mt 1,23).</div>
+</section>
+
+<div id="nav">
+ <button class="btn" onclick="go(-1)">&larr; Zurück</button>
+ <div id="dots"></div>
+ <span id="score">Punkte: 0</span>
+ <button class="btn main" onclick="go(1)">Weiter &rarr;</button>
+</div>
+</div></div>
+
+<script>
+// Skalierung
+function fit(){var s=Math.min(innerWidth/1200,innerHeight/800);document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+var pts={s1:0,s2:0,s3:0,s4:0},max={s1:9,s2:3,s3:4,s4:5};
+var dots=document.getElementById('dots');
+slides.forEach(function(){dots.appendChild(document.createElement('span'));});
+function go(d){cur=Math.max(0,Math.min(slides.length-1,cur+d));slides.forEach(function(s,i){s.classList.toggle('on',i==cur)});
+ [].forEach.call(dots.children,function(x,i){x.classList.toggle('on',i<=cur)});if(slides[cur].id=='s6')summary();}
+go(0);
+function upd(){var t=0;for(var k in pts)t+=pts[k];document.getElementById('score').textContent='Punkte: '+t;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+
+// Station 1
+var BT=[
+ ["Jesus wird nach der Geburt in eine Krippe gelegt.","B","Lk 2,7"],
+ ["Ochs und Esel stehen an der Krippe.","T","Nicht in Lk 2. Das Bild kommt aus Jes 1,3 und späteren Legenden."],
+ ["Es kommen genau drei Könige.","T","Mt 2 spricht von „Sterndeutern“ – ohne Zahl. Die „drei“ kommt von den drei Geschenken."],
+ ["Die Sterndeuter folgen einem Stern.","B","Mt 2,2.9"],
+ ["Ein Engel bringt Hirten die Botschaft von der Geburt.","B","Lk 2,8–11"],
+ ["Jesus wurde am 25. Dezember geboren.","T","Das Datum steht nicht in der Bibel. Das Fest am 25.12. gibt es seit dem 4. Jahrhundert."],
+ ["Die Weisen heißen Kaspar, Melchior und Balthasar.","T","Die Namen kommen erst viele Jahrhunderte später auf."],
+ ["Für Maria und Josef ist kein Platz in der Herberge.","B","Lk 2,7"],
+ ["Die Sterndeuter schenken Gold, Weihrauch und Myrrhe.","B","Mt 2,11"]];
+var btSel={},btOrder;
+function resetBT(){btOrder=shuffle(BT);btSel={};var h='';btOrder.forEach(function(r,i){h+='<div class="box stmt" id="bt'+i+'"><span class="t">'+r[0]+'<div class="fb" id="btf'+i+'"></div></span><button class="btn" onclick="selBT('+i+',\'B\',this)">Bibel</button><button class="btn" onclick="selBT('+i+',\'T\',this)">Tradition</button></div>';});
+ document.getElementById('bt').innerHTML=h;document.getElementById('btres').textContent='';pts.s1=0;upd();}
+function selBT(i,v,el){btSel[i]=v;[].forEach.call(el.parentNode.querySelectorAll('.btn'),function(b){b.classList.remove('sel','ok','bad')});el.classList.add('sel');}
+function checkBT(){var c=0;btOrder.forEach(function(r,i){var row=document.getElementById('bt'+i),bs=row.querySelectorAll('.btn'),f=document.getElementById('btf'+i);
+ [].forEach.call(bs,function(b){b.classList.remove('ok','bad')});
+ if(btSel[i]){var b=bs[btSel[i]=='B'?0:1];if(btSel[i]==r[1]){b.classList.add('ok');c++;}else b.classList.add('bad');}
+ f.textContent=(r[1]=='B'?'Bibel: ':'Tradition: ')+r[2];f.classList.add('show');});
+ pts.s1=c;upd();document.getElementById('btres').textContent=c+' von '+BT.length+' richtig';}
+// Kompakt: Begründung erst nach Prüfen sichtbar, Schrift klein halten
+resetBT();
+
+// Matching-Hilfe (Station 2 und 4)
+function makeMatch(cfg){var st={sel:null,map:{}};
+ function render(){var L=shuffle(cfg.items.map(function(x,i){return i})),R=shuffle(cfg.items.map(function(x,i){return i}));st.map={};st.sel=null;
+  document.getElementById(cfg.left).innerHTML=L.map(function(i){return '<div class="box '+cfg.lcls+'" data-i="'+i+'">'+cfg.items[i][0]+'</div>'}).join('');
+  document.getElementById(cfg.right).innerHTML=R.map(function(i){return '<div class="box target" data-i="'+i+'"><span class="slot">?</span><span>'+cfg.items[i][1]+'</span></div>'}).join('');
+  [].forEach.call(document.getElementById(cfg.left).children,function(el){el.onclick=function(){[].forEach.call(el.parentNode.children,function(x){x.classList.remove('sel')});el.classList.add('sel');st.sel=+el.dataset.i;}});
+  [].forEach.call(document.getElementById(cfg.right).children,function(el){el.onclick=function(){if(st.sel===null)return;var t=+el.dataset.i;
+   for(var k in st.map)if(st.map[k]===st.sel)delete st.map[k];st.map[t]=st.sel;el.classList.remove('ok','bad');draw();}});
+  document.getElementById(cfg.res).textContent='';pts[cfg.key]=0;upd();}
+ function draw(){[].forEach.call(document.getElementById(cfg.right).children,function(el){var t=+el.dataset.i;el.querySelector('.slot').textContent=(t in st.map)?cfg.items[st.map[t]][2]:'?';});}
+ function check(){var c=0;[].forEach.call(document.getElementById(cfg.right).children,function(el){var t=+el.dataset.i;el.classList.remove('ok','bad');if(t in st.map){if(st.map[t]===t){el.classList.add('ok');c++}else el.classList.add('bad');}});
+  pts[cfg.key]=c;upd();document.getElementById(cfg.res).textContent=c+' von '+cfg.items.length+' richtig'+(c==cfg.items.length?' – super!':'');}
+ render();return {render:render,check:check};}
+
+var LV=makeMatch({key:'s2',left:'verses',right:'targets',res:'lvres',lcls:'verse',items:[
+ ["„Das Volk, das in der Finsternis ging, sah ein helles Licht.“<small>Jesaja 9,1</small>","Hoffnung für Menschen, die in schweren Zeiten leben","Jes 9,1"],
+ ["„Das Licht leuchtet in der Finsternis und die Finsternis hat es nicht erfasst.“<small>Johannes 1,5</small>","Das Dunkle hat nicht das letzte Wort","Joh 1,5"],
+ ["„Ich bin das Licht der Welt.“<small>Johannes 8,12 – Jesus sagt das über sich</small>","Jesus selbst will Orientierung für das Leben geben","Joh 8,12"]]});
+function checkLV(){LV.check()}function resetLV(){LV.render()}
+
+var TD=makeMatch({key:'s4',left:'terms',right:'defs',res:'tdres',lcls:'verse',items:[
+ ["Advent","lateinisch „adventus“ = Ankunft: Warten auf das Kommen Christi","Advent"],
+ ["Violett","Farbe der Vorbereitung und Besinnung im Advent","Violett"],
+ ["Gaudete","3. Adventssonntag: „Freut euch!“ – Farbe Rosa möglich","Gaudete"],
+ ["Adventskranz","Jede Woche eine Kerze mehr: das Licht wächst bis Weihnachten","Kranz"],
+ ["Rorate","Frühmesse im Advent, nur bei Kerzenlicht","Rorate"]]});
+function checkTD(){TD.check()}function resetTD(){TD.render()}
+
+// Station 3
+var MC=[
+ ["Was bedeutet „Inkarnation“?",["Gott wird in Jesus wirklich ein Mensch.","Jesus war nur ein besonders guter Mensch.","Gott erscheint als Geist ohne Körper."],0],
+ ["Wo wird Jesus laut Lukas geboren – und wer erfährt es zuerst?",["Im Palast – die Könige","In einfachen Verhältnissen – die Hirten","Im Tempel – die Priester"],1],
+ ["Was zeigt das über Gott?",["Gott interessiert sich nur für Mächtige.","Gott kommt gerade zu den Kleinen und Armen.","Gott bleibt lieber unsichtbar."],1],
+ ["Letzte Woche: „Warum lässt Gott Leid zu?“ Was sagt Weihnachten dazu?",["Es erklärt das Leid vollständig.","Es sagt: Leid ist nicht so schlimm.","Keine fertige Erklärung – aber Gott ist nicht fern, er wird selbst Mensch („Gott mit uns“, Mt 1,23)."],2]];
+var mcSel={};
+function resetMC(){mcSel={};document.getElementById('mc').innerHTML=MC.map(function(q,i){return '<div class="box mc"><div class="q">'+(i+1)+'. '+q[0]+'</div><div class="opts">'+q[1].map(function(o,j){return '<button class="btn" onclick="selMC('+i+','+j+',this)">'+o+'</button>'}).join('')+'</div></div>'}).join('');
+ document.getElementById('mcres').textContent='';pts.s3=0;upd();}
+function selMC(i,j,el){mcSel[i]=j;[].forEach.call(el.parentNode.children,function(b){b.classList.remove('sel','ok','bad')});el.classList.add('sel');}
+function checkMC(){var c=0;[].forEach.call(document.querySelectorAll('#mc .mc'),function(box,i){var bs=box.querySelectorAll('.btn');[].forEach.call(bs,function(b){b.classList.remove('ok','bad')});
+ if(i in mcSel){if(mcSel[i]==MC[i][2]){bs[mcSel[i]].classList.add('ok');c++}else{bs[mcSel[i]].classList.add('bad');bs[MC[i][2]].classList.add('ok')}}});
+ pts.s3=c;upd();document.getElementById('mcres').textContent=c+' von '+MC.length+' richtig';}
+resetMC();
+
+// Resonanz
+var gdSel=null;
+document.getElementById('gd').innerHTML=["das Licht / die Kerzen","ein Bibelwort","die Musik","die Fürbitten","die Gemeinschaft","nichts Besonderes"].map(function(t){return '<button class="btn">'+t+'</button>'}).join('');
+[].forEach.call(document.querySelectorAll('#gd .btn'),function(b){b.onclick=function(){[].forEach.call(b.parentNode.children,function(x){x.classList.remove('sel')});b.classList.add('sel');gdSel=b.textContent;}});
+document.getElementById('starter').innerHTML=["Licht braucht es dort, wo …","Ich finde, Hoffnung bedeutet …","Ich kann selbst etwas Licht bringen, indem …"].map(function(t){return '<button class="btn" style="font-size:16px">'+t+'</button>'}).join('');
+[].forEach.call(document.querySelectorAll('#starter .btn'),function(b){b.onclick=function(){var ta=document.getElementById('txt');ta.value=b.textContent.replace(' …',' ');ta.focus();}});
+
+function summary(){var t=0,m=0;for(var k in pts){t+=pts[k];m+=max[k]}
+ document.getElementById('total').textContent=t;document.getElementById('max').textContent=m;
+ var names={s1:'Bibel oder Tradition',s2:'Licht-Worte',s3:'Gott wird Mensch',s4:'Advent-Begriffe'};
+ var h='';for(var k in pts)h+='<div>'+names[k]+': <b>'+pts[k]+' / '+max[k]+'</b></div>';
+ h+='<div style="margin-top:10px">Gottesdienst: '+(gdSel||'–')+'</div>';
+ var tx=document.getElementById('txt').value.trim();if(tx)h+='<div>Mein Satz: „'+tx.replace(/</g,'&lt;')+'“</div>';
+ document.getElementById('summary').innerHTML=h;}
+</script>
+</body>
+</html>
